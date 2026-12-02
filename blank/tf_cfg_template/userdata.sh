@@ -191,5 +191,5 @@ echo "[Info] Complete to prepare PTS env."
 ####################################################################################################
 # 临时测试项目
 ####################################################################################################
-bash ~/ec2-test-suite/${SUT_NAME}/tests/pyperformance
+bash ~/ec2-test-suite/${SUT_NAME}/tests/pyperformance.sh
 
