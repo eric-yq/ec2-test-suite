@@ -41,6 +41,10 @@ fi
 
 SUT_NAME="SUT_XXX"
 
+## 获取代码
+cd /root/ && yum install -y git
+git clone https://github.com/eric-yq/ec2-test-suite.git
+
 ########################################################################################################
 ## 安装各种依赖关系
 bash ~/ec2-test-suite/${SUT_NAME}/scripts/01_install_dependency.sh
