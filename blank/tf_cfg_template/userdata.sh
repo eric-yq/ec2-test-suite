@@ -186,6 +186,10 @@ VENV=/root/venv-py311
 echo "export VENV=/root/venv-py311" >> /root/.bashrc
 source /root/.bashrc
 
+## 提前在后台下载一些大文件
+nohup phoronix-test-suite download-test-files spark-tpcds &
+nohup phoronix-test-suite download-test-files spark-tpch &
+
 ####################################################################################################
 echo "[Info] Complete to prepare PTS env."
 ####################################################################################################
