@@ -187,7 +187,7 @@ echo "export VENV=/root/venv-py311" >> /root/.bashrc
 source /root/.bashrc
 
 ## 提前在后台下载一些大文件
-nohup bash ~/ec2-test-suite/${SUT_NAME}/tests/download_test_files.sh > /tmp/download_test_files.log &
+nohup bash ~/ec2-test-suite/${SUT_NAME}/tests/download_test_files.sh 1>/tmp/download_test_files.log 2>&1 &
 
 ####################################################################################################
 echo "[Info] Complete to prepare PTS env."
