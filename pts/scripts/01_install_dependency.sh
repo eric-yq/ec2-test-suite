@@ -1,0 +1,127 @@
+#!/bin/bash
+
+install_al2023_dependencies () {
+  echo "------ INSTALLING UTILITIES ------"
+  yum -yq update
+  yum install -yq dmidecode vim unzip git screen wget p7zip
+  yum -yq groupinstall "Development Tools"
+  yum install -yq glibc blas blas-devel openssl-devel libXext-devel libX11-devel libXaw libXaw-devel mesa-libGL-devel 
+  yum install -yq python3 python3-pip python3-devel cargo java-17-amazon-corretto java-17-amazon-corretto-devel
+  yum install -yq php8.4 php8.4-cli php-json php8.4-xml perl-IPC-Cmd
+  # 使用 GCC 14 编译
+  yum install -yq gcc14*
+
+  pip3 install dool
+
+  echo "------ INSTALLING HIGH LEVEL PERFORMANCE TOOLS ------"
+  yum install -yq sysstat hwloc hwloc-gui util-linux numactl tcpdump htop iotop iftop 
+
+  echo "------ INSTALLING LOW LEVEL PERFORAMANCE TOOLS ------"
+  yum install -yq perf kernel-devel-$(uname -r) bcc
+
+  echo "------ INSTALL ANALYSIS TOOLS AND DEPENDENCIES ------"
+  python3 -m pip install pandas numpy scipy matplotlib sh seaborn plotext
+
+  echo "------ DONE ------"
+}
+
+# 配置 AWSCLI
+cd /root/
+yum remove -y awscli
+ARCH=$(arch)
+curl "https://awscli.amazonaws.com/awscli-exe-linux-${ARCH}.zip" -o "awscliv2.zip"
+unzip -q awscliv2.zip
+./aws/install
+cp -rf /usr/local/bin/aws /usr/bin/aws
+aws --version
+
+# aws_ak_value="akxxx"
+# aws_sk_value="skxxx"
+# aws_region_name=$(ec2-metadata --quiet --region)
+# aws configure set aws_access_key_id ${aws_ak_value}
+# aws configure set aws_secret_access_key ${aws_sk_value}
+# aws configure set default.region ${aws_region_name}
+# aws_s3_bucket_name=$(aws s3 ls | awk '{print $3}' | grep ec2-core-benchmark | head -1)
+
+# 主要流程
+install_al2023_dependencies
+
+# 如果有本地 SSD 盘，则设置磁盘lvm stripe，会自动挂载在 /data 目录。
+cd /root/
+git clone https://github.com/eric-yq/ec2-test-suite.git
+bash ec2-test-suite/tools/setup_nvme_instance_store.sh
+# 创建一个 /data 目录，如果没有本地 SSD 盘，上一步不会创建 /data 目录。
+mkdir -p /data
+
+## 更新 cmake
+ARCH=$(arch) 
+VER=3.29.6
+wget https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh
+sh cmake-${VER}-linux-${ARCH}.sh --skip-license --prefix=/usr
+cmake -version
+
+## 获取机型规格、kernel 版本，创建保存输出文件的目录。
+cd /root/
+PN=$(ec2-metadata --quiet --instance-type)
+KERNEL_RELEASE=$(uname -r)
+DATA_DIR=~/${PN}_hwinfo_${KERNEL_RELEASE}
+CFG_DIR=${DATA_DIR}/system-infomation
+PTS_RESULT_DIR=${DATA_DIR}/pts-result
+LOG_DIR=${DATA_DIR}/logs
+mkdir -p ${DATA_DIR} ${CFG_DIR} ${PTS_RESULT_DIR} ${LOG_DIR} 
+
+echo "export DATA_DIR=${DATA_DIR}" >> /root/.bashrc
+echo "export CFG_DIR=${CFG_DIR}" >> /root/.bashrc
+echo "export PTS_RESULT_DIR=${PTS_RESULT_DIR}" >> /root/.bashrc
+echo "export LOG_DIR=${LOG_DIR}" >> /root/.bashrc
+echo "export PN=${PN}" >> /root/.bashrc
+echo "export TEST_RESULTS_IDENTIFIER=${PN}" >> /root/.bashrc
+echo "export TEST_RESULTS_DESCRIPTION=${PN}" >> /root/.bashrc
+echo "export TEST_RESULTS_NAME=${PN}" >> /root/.bashrc
+## 设置测试项执行结束后，删除测试项以节省空间
+echo "export REMOVE_TESTS_ON_COMPLETION=TRUE" >> /root/.bashrc
+## 设置测试项安装在 /data/ 目录下（可以是 EBS 或者 本地 SSD 盘)
+echo "export PTS_DOWNLOAD_CACHE=/data/download_cache/" >> /root/.bashrc
+echo "export PTS_TEST_INSTALL_ROOT_PATH=/data/" >> /root/.bashrc
+## 关闭 checksum
+echo "export NO_FILE_HASH_CHECKS=1" >> /root/.bashrc
+## 设置 GCC14
+echo "export CC=/usr/bin/gcc14-cc" >> /root/.bashrc
+echo "export CXX=/usr/bin/gcc14-g++" >> /root/.bashrc
+source /root/.bashrc
+
+## 收集系统信息
+dmidecode > ${CFG_DIR}/cfg_dmidecode.txt
+cat /proc/cpuinfo > ${CFG_DIR}/cfg_proc-cpuinfo.txt
+lscpu > ${CFG_DIR}/cfg_lscpu.txt
+lscpu --extended > ${CFG_DIR}/cfg_lscpu-extended.txt
+lstopo -p --of png > ${CFG_DIR}/cfg_lstopo-physical.png
+lstopo -l --of png > ${CFG_DIR}/cfg_lstopo-logical.png
+lstopo -l > ${CFG_DIR}/cfg_lstopo-l.txt
+lstopo -p > ${CFG_DIR}/cfg_lstopo-p.txt
+lstopo --of png > ${CFG_DIR}/cfg_lstopo-all.png
+numactl -H > ${CFG_DIR}/cfg_numactl-H.txt
+uname -a > ${CFG_DIR}/cfg_uname-a.txt
+
+# 安装新测试项目需要的软件包
+yum install -yq lz4-devel lzo-devel libcurl-devel bzip2-devel
+python3 -m pip install sklearn scons
+DOWNLOAD_FILE="ffmpeg-master-latest-linux$([ "$(uname -m)" = "aarch64" ] && echo "arm" || echo "")64-gpl"
+DOWNLOAD_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
+wget ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz
+cp ${DOWNLOAD_FILE}/bin/ffmpeg /usr/local/bin/ && rm -rf ${DOWNLOAD_FILE}*
+
+# 安装 sysbench
+cd /root/
+rpm -Uvh https://repo.mysql.com//mysql80-community-release-el9.rpm
+yum install -y mysql-devel mysql-community-client --nogpgcheck
+wget https://github.com/akopytov/sysbench/archive/refs/tags/1.0.20.tar.gz
+tar zxf 1.0.20.tar.gz && rm -rf 1.0.20.tar.gz && cd sysbench-1.0.20
+./autogen.sh && ./configure --with-mysql && make -j && make install && sysbench --version
+
+# 创建 python3.11 的 venv 环境
+yum install -yq python3.11*
+VENV=/root/venv-py311
+[ -d "$VENV" ] || python3.11 -m venv "$VENV"
+echo "export VENV=/root/venv-py311" >> /root/.bashrc
+source /root/.bashrc

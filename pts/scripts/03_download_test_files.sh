@@ -1,6 +1,8 @@
 #!/bin/bash
 
-tests="ffmpeg x264 x265 vvenc svt-av1 clickhouse spark spark-tpcds spark-tpch"
+tests="ffmpeg x264 x265 vvenc svt-av1 clickhouse spark spark-tpcds spark-tpch \
+       compress-zstd compress-lz4 renaissance arrayfire arrayfire \
+       "
 for testname in ${tests} 
 do
     echo "[Info][$(date +%Y%m%d.%H%M%S)] Start to download test files: ${testname} ..."
