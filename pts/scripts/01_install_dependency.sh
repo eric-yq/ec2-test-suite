@@ -56,7 +56,7 @@ mkdir -p /data
 ## 更新 cmake
 ARCH=$(arch) 
 VER=3.29.6
-wget https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh
+wget https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh > /dev/null
 sh cmake-${VER}-linux-${ARCH}.sh --skip-license --prefix=/usr
 cmake -version
 
