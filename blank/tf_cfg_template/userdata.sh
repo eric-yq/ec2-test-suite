@@ -122,7 +122,7 @@ echo "export TEST_RESULTS_NAME=${PN}" >> /root/.bashrc
 ## 设置测试项执行结束后，删除测试项以节省空间
 echo "export REMOVE_TESTS_ON_COMPLETION=TRUE" >> /root/.bashrc
 ## 设置测试项安装在 /data/ 目录下（可以是 EBS 或者 本地 SSD 盘)
-echo "export PTS_DOWNLOAD_CACHE=/data/" >> /root/.bashrc
+echo "export PTS_DOWNLOAD_CACHE=/data/download_cache" >> /root/.bashrc
 echo "export PTS_TEST_INSTALL_ROOT_PATH=/data/" >> /root/.bashrc
 ## 关闭 checksum
 echo "export NO_FILE_HASH_CHECKS=1" >> /root/.bashrc
@@ -187,8 +187,7 @@ echo "export VENV=/root/venv-py311" >> /root/.bashrc
 source /root/.bashrc
 
 ## 提前在后台下载一些大文件
-nohup phoronix-test-suite download-test-files spark-tpcds &
-nohup phoronix-test-suite download-test-files spark-tpch &
+nohup bash ~/ec2-test-suite/${SUT_NAME}/tests/download_test_files.sh > /tmp/download_test_files.log &
 
 ####################################################################################################
 echo "[Info] Complete to prepare PTS env."
