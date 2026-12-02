@@ -52,7 +52,7 @@ source /root/.bashrc
 
 ########################################################################################################
 ## 安装 Phoronix
-wget https://github.com/phoronix-test-suite/phoronix-test-suite/releases/download/v10.8.4/phoronix-test-suite-10.8.4.tar.gz
+wget -nv https://github.com/phoronix-test-suite/phoronix-test-suite/releases/download/v10.8.4/phoronix-test-suite-10.8.4.tar.gz
 tar zxf phoronix-test-suite-10.8.4.tar.gz
 cd ~/phoronix-test-suite/pts-core/commands/
 cp ./batch_setup.php ./batch_setup.php.original.bak
@@ -76,5 +76,5 @@ echo "[Info] Complete to prepare PTS env."
 ####################################################################################################
 # 临时测试项目
 ####################################################################################################
-bash ~/ec2-test-suite/${SUT_NAME}/tests/pyperformance.sh
+# bash ~/ec2-test-suite/${SUT_NAME}/tests/pyperformance.sh
 

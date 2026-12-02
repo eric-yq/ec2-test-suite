@@ -1,7 +1,7 @@
 #!/bin/bash
 
-tests="ffmpeg x264 x265 vvenc svt-av1 clickhouse spark spark-tpcds spark-tpch \
-       compress-zstd compress-lz4 renaissance arrayfire arrayfire \
+tests="compress-zstd compress-lz4 renaissance arrayfire arrayfire \
+       ffmpeg x264 x265 vvenc svt-av1 clickhouse spark spark-tpcds spark-tpch \
        "
 for testname in ${tests} 
 do
