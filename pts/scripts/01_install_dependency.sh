@@ -56,7 +56,7 @@ mkdir -p /data
 ## 更新 cmake
 ARCH=$(arch) 
 VER=3.29.6
-wget https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh > /dev/null
+wget -nv https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh
 sh cmake-${VER}-linux-${ARCH}.sh --skip-license --prefix=/usr
 cmake -version
 
@@ -108,14 +108,14 @@ yum install -yq lz4-devel lzo-devel libcurl-devel bzip2-devel
 python3 -m pip install sklearn scons
 DOWNLOAD_FILE="ffmpeg-master-latest-linux$([ "$(uname -m)" = "aarch64" ] && echo "arm" || echo "")64-gpl"
 DOWNLOAD_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
-wget ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz
+wget -nv ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz
 cp ${DOWNLOAD_FILE}/bin/ffmpeg /usr/local/bin/ && rm -rf ${DOWNLOAD_FILE}*
 
 # 安装 sysbench
 cd /root/
 rpm -Uvh https://repo.mysql.com//mysql80-community-release-el9.rpm
 yum install -y mysql-devel mysql-community-client --nogpgcheck
-wget https://github.com/akopytov/sysbench/archive/refs/tags/1.0.20.tar.gz
+wget -nv https://github.com/akopytov/sysbench/archive/refs/tags/1.0.20.tar.gz
 tar zxf 1.0.20.tar.gz && rm -rf 1.0.20.tar.gz && cd sysbench-1.0.20
 ./autogen.sh && ./configure --with-mysql && make -j && make install && sysbench --version
 
