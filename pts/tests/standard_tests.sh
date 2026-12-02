@@ -2,7 +2,7 @@
 
 # 标准测试
 
-source ~/.bashrc
+source /root/.bashrc
 
 tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc \
   botan john-the-ripper cython-bench ffmpeg x264 x265 tjbench vvenc svt-av1 blogbench nginx \

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source ~/.bashrc
+source /root/.bashrc
 
 cargo install core-to-core-latency
 python3 -m pip install cython numpy pandas matplotlib
