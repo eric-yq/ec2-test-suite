@@ -158,7 +158,7 @@ do
 done
 
 ## 提前在后台下载一些大文件
-nohup bash ~/ec2-test-suite/${SUT_NAME}/tests/download_test_files.sh &
+nohup bash ~/ec2-test-suite/${SUT_NAME}/tests/download_test_files.sh 1>/tmp/download_test_files.log 2>&1 &
 
 ########################################################################################################
 ## 执行基准测试(标准)

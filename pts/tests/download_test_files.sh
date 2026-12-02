@@ -7,4 +7,4 @@ do
     phoronix-test-suite download-test-files ${testname}
 done 
 
-echo "[Info][$(date +%Y%m%d.%H%M%S)] Complete to download all test files.
+echo "[Info][$(date +%Y%m%d.%H%M%S)] Complete to download all test files."
