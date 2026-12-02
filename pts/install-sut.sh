@@ -81,7 +81,7 @@ echo "export TEST_RESULTS_NAME=${PN}" >> /root/.bashrc
 ## 设置测试项执行结束后，删除测试项以节省空间
 echo "export REMOVE_TESTS_ON_COMPLETION=TRUE" >> /root/.bashrc
 ## 设置测试项安装在 /data/ 目录下（可以是 EBS 或者 本地 SSD 盘)
-echo "export PTS_DOWNLOAD_CACHE=/data/download_cache" >> /root/.bashrc
+echo "export PTS_DOWNLOAD_CACHE=/data/download_cache/" >> /root/.bashrc
 echo "export PTS_TEST_INSTALL_ROOT_PATH=/data/" >> /root/.bashrc
 ## 关闭 checksum
 echo "export NO_FILE_HASH_CHECKS=1" >> /root/.bashrc
