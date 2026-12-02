@@ -27,7 +27,7 @@ WantedBy=multi-user.target
 EOF
     # 启用服务
     systemctl daemon-reload
-    systemctl enable userdata.service
+    # systemctl enable userdata.service
     
     echo "已创建并启用 systemd 服务 userdata.service"
 
@@ -192,25 +192,25 @@ echo "[Info] Complete to prepare PTS env."
 # 临时测试项目
 ####################################################################################################
 ## 需要使用 GCC 低版本的测试项目，OS 中已经安装有 GCC（11） 和 GCC14
-tests1="keydb cpp-perf-bench"
-for testname in ${tests1} 
-do
-    # 启动一个监控
-    DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
-    dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 > ${DOOL_FILE} 2>&1 &
-    DOOL_PID=$!
-    # 执行基准测试
-    FORCE_TIMES_TO_RUN=1 CC=gcc CXX=g++ \
-      phoronix-test-suite batch-benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
-    # 保存结果 URL
-    echo "${testname}:" >> ${DATA_DIR}/test-report-url-summary.txt
-    phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt
-    grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test-report-url-summary.txt
-    # 停止监控
-    kill -9 ${DOOL_PID}
+# tests1="keydb cpp-perf-bench"
+# for testname in ${tests1} 
+# do
+#     # 启动一个监控
+#     DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
+#     dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 > ${DOOL_FILE} 2>&1 &
+#     DOOL_PID=$!
+#     # 执行基准测试
+#     FORCE_TIMES_TO_RUN=1 CC=gcc CXX=g++ \
+#       phoronix-test-suite batch-benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
+#     # 保存结果 URL
+#     echo "${testname}:" >> ${DATA_DIR}/test-report-url-summary.txt
+#     phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt
+#     grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test-report-url-summary.txt
+#     # 停止监控
+#     kill -9 ${DOOL_PID}
 
-    sleep 5
-done
+#     sleep 5
+# done
 
 # ## faiss 需要使用 python 3.10 以上
 # testname="faiss"
@@ -346,4 +346,4 @@ done
 # # 退出python 3.11 虚拟环境
 # deactivate
 
-systemctl disable userdata.service
+# systemctl disable userdata.service
