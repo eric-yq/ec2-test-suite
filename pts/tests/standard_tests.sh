@@ -10,6 +10,7 @@ tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc \
   redis memtier-benchmark valkey dragonflydb memcached pogocache sonicjson simdjson sqlite \
   cassandra scylladb mariadb rocksdb speedb influxdb clickhouse duckdb leveldb cockroach couchdb spark \
   c-ray lczero arrayfire stockfish mt-dgemm perf-bench mlpack mnn whisper-cpp whisperfile opencv \
+  build-linux-kernel build-python build-wasmer build-eigen \
   "
 for testname in ${tests} 
 do
