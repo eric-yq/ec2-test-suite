@@ -1,9 +1,10 @@
 #!/bin/bash
 
 source /root/.bashrc
+SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")   # 完整脚本名称 testname.sh
+testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含扩展名 sh
 
 ################################################################################################
-testname="spark-tpcds"
 # 启动一个监控
 DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
 dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 30 > ${DOOL_FILE} 2>&1 &
