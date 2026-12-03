@@ -38,6 +38,7 @@ bash /root/ec2-test-suite/${SUT_NAME}/scripts/02_test_core-to-core-latency.sh
 echo "[INFO] Start to perform PTS tests ..."
 bash /root/ec2-test-suite/${SUT_NAME}/tests/standard_tests.sh
 
+########################################################################################################
 ## 执行一些特殊定制的 test 项目
 bash /root/ec2-test-suite/${SUT_NAME}/tests/custom_tests.sh
 
