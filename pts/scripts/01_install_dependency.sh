@@ -1,25 +1,30 @@
 #!/bin/bash
 
 install_al2023_dependencies () {
-  echo "------ INSTALLING UTILITIES ------"
-  yum -yq update
-  yum -yq groupinstall "Development Tools"
-  yum install -yq dmidecode vim unzip git screen wget p7zip 7zip php8.4 php8.4-cli php-json php8.4-xml perl-IPC-Cmd \
-    glibc blas blas-devel openssl-devel libXext-devel libX11-devel libXaw libXaw-devel mesa-libGL-devel \
-    python3 python3-pip python3-devel cargo java-17-amazon-corretto java-17-amazon-corretto-devel \
-    
-  # 使用 GCC 14 编译
-  yum install -yq gcc14*
+    echo "------ INSTALLING UTILITIES ------"
+    yum -yq update
+    yum -yq groupinstall "Development Tools"
+    yum install -yq dmidecode vim unzip git screen wget p7zip 7zip \
+      php8.4 php8.4-cli php-json php8.4-xml perl-IPC-Cmd \
+      glibc blas blas-devel openssl-devel libXext-devel libX11-devel \
+      libXaw libXaw-devel mesa-libGL-devel lz4-devel lzo-devel libcurl-devel bzip2-devel \
+      python3 python3-pip python3-devel cargo java-17-amazon-corretto java-17-amazon-corretto-devel gcc14* 
 
-  pip3 install dool
+    ARCH=$(arch) 
+    VER=3.29.6
+    wget -nv https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh
+    sh cmake-${VER}-linux-${ARCH}.sh --skip-license --prefix=/usr
+    cmake -version
 
-  echo "------ INSTALLING PERFORMANCE TOOLS ------"
-  yum install -yq sysstat hwloc hwloc-gui util-linux numactl tcpdump htop perf bcc kernel-devel-$(uname -r)
+    echo "------ INSTALLING PERFORMANCE TOOLS ------"
+    yum install -yq sysstat hwloc hwloc-gui util-linux numactl tcpdump htop perf bcc 
+      #kernel-devel-$(uname -r)
+    pip3 install dool
 
-  echo "------ INSTALL ANALYSIS TOOLS AND DEPENDENCIES ------"
-  python3 -m pip install pandas numpy scipy matplotlib sh seaborn plotext
+    echo "------ INSTALL ANALYSIS TOOLS AND DEPENDENCIES ------"
+    python3 -m pip install pandas numpy scipy matplotlib sh seaborn plotext
 
-  echo "------ DONE ------"
+    echo "------ DONE ------"
 }
 
 # 配置 AWSCLI
@@ -32,14 +37,6 @@ unzip -q awscliv2.zip
 cp -rf /usr/local/bin/aws /usr/bin/aws
 aws --version
 
-# aws_ak_value="akxxx"
-# aws_sk_value="skxxx"
-# aws_region_name=$(ec2-metadata --quiet --region)
-# aws configure set aws_access_key_id ${aws_ak_value}
-# aws configure set aws_secret_access_key ${aws_sk_value}
-# aws configure set default.region ${aws_region_name}
-# aws_s3_bucket_name=$(aws s3 ls | awk '{print $3}' | grep ec2-core-benchmark | head -1)
-
 # 主要流程
 install_al2023_dependencies
 
@@ -49,13 +46,6 @@ git clone https://github.com/eric-yq/ec2-test-suite.git
 bash ec2-test-suite/tools/setup_nvme_instance_store.sh
 # 创建一个 /data 目录，如果没有本地 SSD 盘，上一步不会创建 /data 目录。
 mkdir -p /data
-
-## 更新 cmake
-ARCH=$(arch) 
-VER=3.29.6
-wget -nv https://github.com/Kitware/CMake/releases/download/v${VER}/cmake-${VER}-linux-${ARCH}.sh
-sh cmake-${VER}-linux-${ARCH}.sh --skip-license --prefix=/usr
-cmake -version
 
 ## 获取机型规格、kernel 版本，创建保存输出文件的目录。
 cd /root/
@@ -101,7 +91,6 @@ numactl -H > ${CFG_DIR}/cfg_numactl-H.txt
 uname -a > ${CFG_DIR}/cfg_uname-a.txt
 
 # 安装新测试项目需要的软件包
-yum install -yq lz4-devel lzo-devel libcurl-devel bzip2-devel
 python3 -m pip install sklearn scons
 DOWNLOAD_FILE="ffmpeg-master-latest-linux$([ "$(uname -m)" = "aarch64" ] && echo "arm" || echo "")64-gpl"
 DOWNLOAD_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
