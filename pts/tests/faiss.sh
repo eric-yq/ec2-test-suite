@@ -1,7 +1,6 @@
 #!/bin/bash
 
 source /root/.bashrc
-source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
 ################################################################################################
 # 进入 python 3.11虚拟环境
@@ -28,4 +27,3 @@ grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test
 kill -9 ${DOOL_PID}
 # 退出python 3.11 虚拟环境
 deactivate
-cleanup

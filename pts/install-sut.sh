@@ -6,6 +6,7 @@ SUT_NAME=$1
 ## 安装各种依赖关系
 bash /root/ec2-test-suite/${SUT_NAME}/scripts/01_install_dependency.sh
 source /root/.bashrc
+source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
 ########################################################################################################
 ## 安装 Phoronix
@@ -39,16 +40,17 @@ echo "[INFO] Start to perform PTS tests ..."
 bash /root/ec2-test-suite/${SUT_NAME}/tests/standard_tests.sh
 
 ########################################################################################################
-## 执行一些特殊定制的 test 项目
+## 执行一些定制测试参数的 test 项目
 bash /root/ec2-test-suite/${SUT_NAME}/tests/custom_tests.sh
 
 ########################################################################################################
-# 需要特殊执行脚本的测试项目：例如修改后的安装脚本、特定 python 版本、特定测试选项等等。
-# tests="spark-tpcds spark-tpch pyperformance faiss qdrant pgvector"
+# 需要特殊执行脚本的 test 项目：例如修改安装脚本、特定 python 版本、特定测试选项等等。
+# tests="pyperformance faiss qdrant pgvector spark-tpcds spark-tpch "
 tests="pgvector"
 for testname in ${tests} 
 do
     bash ~/ec2-test-suite/${SUT_NAME}/tests/${testname}.sh
+    cleanup
 done
 
 ########################################################################################################

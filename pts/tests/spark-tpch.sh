@@ -1,7 +1,6 @@
 #!/bin/bash
 
 source /root/.bashrc
-source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
 ################################################################################################
 # 启动一个监控
@@ -24,4 +23,3 @@ grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test
 
 # 停止监控
 kill -9 ${DOOL_PID}
-cleanup
