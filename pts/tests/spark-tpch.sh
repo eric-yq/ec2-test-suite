@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source ~/.bashrc
+source /root/.bashrc
 
 ################################################################################################
 # 启动一个监控
@@ -9,7 +9,7 @@ dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bit
 DOOL_PID=$!
 
 # 执行基准测试
-yes | PRESET_OPTIONS_VALUES="${testname}.scale=10,100,500" FORCE_TIMES_TO_RUN=3 \
+yes | PRESET_OPTIONS_VALUES="${testname}.scale=10,100" FORCE_TIMES_TO_RUN=3 \
   phoronix-test-suite benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
 
 # 保存结果 URL
