@@ -4,6 +4,7 @@ source /root/.bashrc
 
 ################################################################################################
 # 进入 python 3.11虚拟环境
+testname="faiss"
 source "$VENV/bin/activate"
 dnf install -y python3.11-devel swig openblas-devel
 pip install numpy faiss-cpu

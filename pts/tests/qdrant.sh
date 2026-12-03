@@ -4,6 +4,7 @@ source /root/.bashrc
 
 ################################################################################################
 # 进入 python 3.11虚拟环境
+testname="qdrant"
 source "$VENV/bin/activate"
 phoronix-test-suite info pts/qdrant-1.0.0
 

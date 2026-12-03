@@ -4,6 +4,7 @@ source /root/.bashrc
 
 ################################################################################################
 # 进入 python 3.11虚拟环境
+testname="pgvector"
 source "$VENV/bin/activate"
 pip install "psycopg[binary]"
 phoronix-test-suite info pts/pgvector-1.0.0 

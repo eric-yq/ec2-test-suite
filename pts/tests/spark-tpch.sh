@@ -3,6 +3,7 @@
 source /root/.bashrc
 
 ################################################################################################
+testname="spark-tpch"
 # 启动一个监控
 DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
 dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 30 > ${DOOL_FILE} 2>&1 &
