@@ -46,7 +46,7 @@ bash /root/ec2-test-suite/${SUT_NAME}/tests/custom_tests.sh
 ########################################################################################################
 # 需要特殊执行脚本的 test 项目：例如修改安装脚本、特定 python 版本、特定测试选项等等。
 # tests="pyperformance faiss qdrant pgvector spark-tpcds spark-tpch "
-tests="pgvector"
+tests="faiss"
 for testname in ${tests} 
 do
     bash ~/ec2-test-suite/${SUT_NAME}/tests/${testname}.sh

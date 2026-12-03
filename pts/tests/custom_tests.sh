@@ -8,7 +8,6 @@ source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 ################################################################################################
 ## 执行时间太长的，设置为只执行 1 次的tests:
 # tests1="openssl hpcg quantlib"
-tests1="openssl"
 for testname in ${tests1} 
 do
     # 启动一个监控
@@ -32,8 +31,8 @@ done
 
 ################################################################################################
 ## 需要使用 GCC 低版本的测试项目，OS 中已经安装有 GCC（11） 和 GCC14
-# tests1="keydb cpp-perf-bench"
-tests1="keydb"
+# tests1="keydb"
+tests1="sysbench"
 for testname in ${tests1} 
 do
     # 启动一个监控
