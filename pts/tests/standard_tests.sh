@@ -3,13 +3,14 @@
 # 标准测试
 
 source /root/.bashrc
+source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
-tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc \
-  botan john-the-ripper cython-bench ffmpeg x264 x265 tjbench vvenc svt-av1 nginx \
-  graphics-magick smallpt draco renaissance dacapobench java-scimark2 scimark2 libxsmm \
-  redis memtier-benchmark valkey dragonflydb memcached pogocache sonicjson simdjson sqlite \
-  cassandra scylladb mariadb rocksdb speedb influxdb clickhouse duckdb leveldb cockroach couchdb spark \
-  c-ray lczero arrayfire stockfish mt-dgemm perf-bench mlpack mnn whisper-cpp whisperfile opencv \
+tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc botan john-the-ripper rustls \
+  ffmpeg x264 x265 vvenc svt-av1 rav1e tjbench graphics-magick smallpt draco perf-bench \
+  renaissance dacapobench java-scimark2 scimark2 cython-bench sonicjson simdjson \
+  redis memtier-benchmark valkey dragonflydb memcached pogocache sqlite \
+  cassandra scylladb rocksdb speedb influxdb clickhouse duckdb leveldb cockroach couchdb spark \
+  c-ray lczero arrayfire stockfish mt-dgemm mlpack mnn whisper-cpp whisperfile opencv libxsmm\
   build-linux-kernel build-python build-wasmer build-eigen \
   "
 for testname in ${tests} 
@@ -29,8 +30,8 @@ do
     echo "${testname}:" >> ${DATA_DIR}/test-report-url-summary.txt
     phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt
     grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test-report-url-summary.txt
+    
     # 停止监控
     kill -9 ${DOOL_PID}
-
-    sleep 5
+    cleanup
 done

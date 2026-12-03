@@ -3,21 +3,18 @@
 install_al2023_dependencies () {
   echo "------ INSTALLING UTILITIES ------"
   yum -yq update
-  yum install -yq dmidecode vim unzip git screen wget p7zip
   yum -yq groupinstall "Development Tools"
-  yum install -yq glibc blas blas-devel openssl-devel libXext-devel libX11-devel libXaw libXaw-devel mesa-libGL-devel 
-  yum install -yq python3 python3-pip python3-devel cargo java-17-amazon-corretto java-17-amazon-corretto-devel
-  yum install -yq php8.4 php8.4-cli php-json php8.4-xml perl-IPC-Cmd
+  yum install -yq dmidecode vim unzip git screen wget p7zip 7zip php8.4 php8.4-cli php-json php8.4-xml perl-IPC-Cmd \
+    glibc blas blas-devel openssl-devel libXext-devel libX11-devel libXaw libXaw-devel mesa-libGL-devel \
+    python3 python3-pip python3-devel cargo java-17-amazon-corretto java-17-amazon-corretto-devel \
+    
   # 使用 GCC 14 编译
   yum install -yq gcc14*
 
   pip3 install dool
 
-  echo "------ INSTALLING HIGH LEVEL PERFORMANCE TOOLS ------"
-  yum install -yq sysstat hwloc hwloc-gui util-linux numactl tcpdump htop iotop iftop 
-
-  echo "------ INSTALLING LOW LEVEL PERFORAMANCE TOOLS ------"
-  yum install -yq perf kernel-devel-$(uname -r) bcc
+  echo "------ INSTALLING PERFORMANCE TOOLS ------"
+  yum install -yq sysstat hwloc hwloc-gui util-linux numactl tcpdump htop perf bcc kernel-devel-$(uname -r)
 
   echo "------ INSTALL ANALYSIS TOOLS AND DEPENDENCIES ------"
   python3 -m pip install pandas numpy scipy matplotlib sh seaborn plotext
