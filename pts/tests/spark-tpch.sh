@@ -15,7 +15,7 @@ phoronix-test-suite remove-installed-test ${testname}
 rm -rf /data/pts/${testname}*
 
 # 执行基准测试
-yes | PRESET_OPTIONS_VALUES="${testname}.scale=10,100,500" FORCE_TIMES_TO_RUN=3 \
+yes | PRESET_OPTIONS_VALUES="${testname}.scale=10,100" FORCE_TIMES_TO_RUN=3 \
   phoronix-test-suite benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
 
 # 保存结果 URL

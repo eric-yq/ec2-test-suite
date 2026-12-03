@@ -15,7 +15,7 @@ phoronix-test-suite remove-installed-test ${testname}
 rm -rf /data/pts/${testname}*
 
 # 执行基准测试: spark-tpcds 需要使用 gcc11.
-yes | PRESET_OPTIONS_VALUES="${testname}.scale=500" FORCE_TIMES_TO_RUN=1 CC=gcc CXX=g++ \
+yes | PRESET_OPTIONS_VALUES="${testname}.scale=100,500" FORCE_TIMES_TO_RUN=3 CC=gcc CXX=g++ \
   phoronix-test-suite benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
 
 # 保存结果 URL

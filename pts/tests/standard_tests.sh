@@ -5,16 +5,14 @@
 source /root/.bashrc
 source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
-# tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc botan john-the-ripper rustls \
-#   ffmpeg x264 x265 vvenc svt-av1 rav1e tjbench graphics-magick smallpt draco perf-bench \
-#   renaissance dacapobench java-scimark2 scimark2 cython-bench sonicjson simdjson \
-#   redis memtier-benchmark valkey dragonflydb memcached pogocache sqlite \
-#   cassandra scylladb rocksdb speedb influxdb clickhouse duckdb leveldb cockroach couchdb spark \
-#   c-ray lczero arrayfire stockfish mt-dgemm mlpack mnn whisper-cpp whisperfile opencv libxsmm\
-#   build-linux-kernel build-python build-wasmer build-eigen \
-#   "
-
-tests="stream"
+tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc botan john-the-ripper rustls \
+  ffmpeg x264 x265 vvenc svt-av1 rav1e tjbench graphics-magick smallpt draco perf-bench \
+  renaissance dacapobench java-scimark2 scimark2 cython-bench sonicjson simdjson \
+  redis memtier-benchmark valkey dragonflydb memcached pogocache sqlite \
+  cassandra scylladb rocksdb speedb influxdb clickhouse duckdb leveldb cockroach couchdb spark \
+  c-ray lczero arrayfire stockfish mt-dgemm mlpack mnn whisper-cpp whisperfile opencv libxsmm\
+  build-linux-kernel build-python build-wasmer build-eigen \
+  "
 for testname in ${tests} 
 do
     # 启动一个监控

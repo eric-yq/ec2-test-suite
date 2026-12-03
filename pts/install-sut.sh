@@ -25,6 +25,7 @@ cd /root/phoronix-test-suite/
 ## PTS：setup default user-configuration in /etc/phoronix-test-suite.xml
 ## following command use /usr/share/phoronix-test-suite/pts-core/commands/batch_setup.php
 phoronix-test-suite batch-setup
+sleep 3
 
 ########################################################################################################
 ## 提前在后台下载一些大文件
@@ -45,8 +46,7 @@ bash /root/ec2-test-suite/${SUT_NAME}/tests/custom_tests.sh
 
 ########################################################################################################
 # 需要特殊执行脚本的 test 项目：例如修改安装脚本、特定 python 版本、特定测试选项等等。
-# tests="pyperformance faiss qdrant pgvector spark-tpcds spark-tpch "
-tests="faiss"
+tests="pyperformance faiss qdrant pgvector spark-tpcds spark-tpch"
 for testname in ${tests} 
 do
     bash ~/ec2-test-suite/${SUT_NAME}/tests/${testname}.sh
