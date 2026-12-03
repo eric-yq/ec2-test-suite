@@ -5,12 +5,13 @@
 source /root/.bashrc
 source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
-tests="sysbench stream cachebench ramspeed compress-zstd compress-lz4 blosc botan john-the-ripper rustls \
+tests="sysbench stream cachebench ramspeed \
+  compress-zstd compress-lz4 blosc botan john-the-ripper openssl rustls \
   ffmpeg x264 x265 vvenc svt-av1 rav1e tjbench graphics-magick smallpt draco perf-bench \
   renaissance dacapobench java-scimark2 scimark2 cython-bench sonicjson simdjson \
   redis memtier-benchmark valkey dragonflydb memcached pogocache sqlite \
-  cassandra scylladb rocksdb speedb influxdb clickhouse duckdb leveldb cockroach couchdb spark \
-  c-ray lczero arrayfire stockfish mt-dgemm mlpack mnn whisper-cpp whisperfile opencv libxsmm\
+  cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb duckdb clickhouse spark \
+  c-ray lczero stockfish arrayfire mt-dgemm libxsmm mlpack mnn whisper-cpp whisperfile opencv \
   build-linux-kernel build-python build-wasmer build-eigen \
   "
 for testname in ${tests} 

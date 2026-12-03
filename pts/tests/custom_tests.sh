@@ -7,7 +7,7 @@ source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
 ################################################################################################
 ## 执行时间太长的，设置为只执行 1 次的tests:
-tests1="openssl hpcg quantlib"
+tests1="hpcg quantlib"
 for testname in ${tests1} 
 do
     # 启动一个监控
