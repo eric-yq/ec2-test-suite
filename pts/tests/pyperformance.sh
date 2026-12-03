@@ -9,6 +9,10 @@ testname="pyperformance"
 source "$VENV/bin/activate"
 pip install -U pip setuptools wheel
 
+# 删除已安装的测试
+phoronix-test-suite remove-installed-test ${testname}
+rm -rf /data/pts/${testname}*
+
 PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/pts/pyperformance-1.2.0
 INSTALL_DIR=/data/pts/pyperformance-1.2.0
 

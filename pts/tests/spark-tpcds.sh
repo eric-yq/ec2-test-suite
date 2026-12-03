@@ -8,6 +8,10 @@ DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
 dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 30 > ${DOOL_FILE} 2>&1 &
 DOOL_PID=$!
 
+# 删除已安装的测试
+phoronix-test-suite remove-installed-test ${testname}
+rm -rf /data/pts/${testname}*
+
 # 执行基准测试: spark-tpcds 需要使用 gcc11.
 yes | PRESET_OPTIONS_VALUES="${testname}.scale=500" FORCE_TIMES_TO_RUN=1 CC=gcc CXX=g++ \
   phoronix-test-suite benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt

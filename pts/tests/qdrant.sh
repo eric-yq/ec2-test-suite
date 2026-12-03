@@ -10,17 +10,28 @@ phoronix-test-suite info pts/qdrant-1.0.0
 # 修改安装脚本
 PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/pts/qdrant-1.0.0
 cd "$PROFILE_DIR"
+# 1. 下载 musl 的静态编译版本（downloads.xml 文件中 aarch64 文件没问题，x86_64 有问题）
+[ -f downloads.xml.orig ] || cp downloads.xml downloads.xml.orig 
+sed -i 's/gnu/musl/g' downloads.xml
+diff downloads.xml.orig downloads.xml || true
+# 2. 安装脚本
 [ -f install.sh.orig ] || cp install.sh install.sh.orig       # 只在第一次备份原始脚本
 sed -i -e 's/ --user//g' \
        -e 's#/usr/bin/python3#python3#g' \
        -e 's#/usr/bin/pip3#pip3#g' \
        -e 's#\$HOME/\.local/bin/##g' \
-       -e 's#~/\.local/bin/##g' install.sh
+       -e 's#~/\.local/bin/##g' \
+       -e 's/gnu/musl/g' install.sh
 echo "---- 修改内容 ----"
 diff install.sh.orig install.sh || true
 
+# 删除已安装的测试
+phoronix-test-suite remove-installed-test ${testname}
+rm -rf /data/pts/${testname}*
+
 # 安装
 phoronix-test-suite install pts/qdrant-1.0.0
+
 # 修改测试脚本
 INSTALL_DIR=/data/pts/qdrant-1.0.0
 cd "$INSTALL_DIR"

@@ -16,6 +16,10 @@ cd "$PROFILE_DIR"
 sed -i -E '/pip/ s/ --user( |$)/\1/g' install.sh
 diff install.sh.orig install.sh || true    # 应该只有 pip 那一行有变化
 
+# 删除已安装的测试
+phoronix-test-suite remove-installed-test ${testname}
+rm -rf /data/pts/${testname}*
+
 # 安装
 phoronix-test-suite install pts/pgvector-1.0.0
 mkdir -p $INSTALL_DIR/.local/bin/
