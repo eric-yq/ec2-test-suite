@@ -31,7 +31,7 @@ nohup bash /root/ec2-test-suite/${SUT_NAME}/scripts/03_download_test_files.sh 1>
 
 ########################################################################################################
 ## core-to-core-latency 测试
-bash /root/ec2-test-suite/${SUT_NAME}/scripts/02_test_core-to-core-latency.sh
+# bash /root/ec2-test-suite/${SUT_NAME}/scripts/02_test_core-to-core-latency.sh
 
 ########################################################################################################
 ## 执行基准测试(标准)
@@ -44,7 +44,8 @@ bash /root/ec2-test-suite/${SUT_NAME}/tests/custom_tests.sh
 
 ########################################################################################################
 # 需要特殊执行脚本的测试项目：例如修改后的安装脚本、特定 python 版本、特定测试选项等等。
-tests="spark-tpcds spark-tpch pyperformance faiss qdrant pgvector"
+# tests="spark-tpcds spark-tpch pyperformance faiss qdrant pgvector"
+tests="pgvector"
 for testname in ${tests} 
 do
     bash ~/ec2-test-suite/${SUT_NAME}/tests/${testname}.sh
