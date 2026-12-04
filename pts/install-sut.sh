@@ -2,11 +2,14 @@
 
 SUT_NAME=$1
 
+SCRIPTS="/root/ec2-test-suite/${SUT_NAME}/scripts"
+TESTS="/root/ec2-test-suite/${SUT_NAME}/tests"
+
 ########################################################################################################
 ## 安装各种依赖关系
-bash /root/ec2-test-suite/${SUT_NAME}/scripts/01_install_dependency.sh
+bash   ${SCRIPTS}/01_install_dependency.sh
+source ${SCRIPTS}/04_cleanup.sh
 source /root/.bashrc
-source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
 
 ########################################################################################################
 ## 安装 Phoronix
@@ -29,27 +32,27 @@ sleep 3
 
 ########################################################################################################
 ## 提前在后台下载一些大文件
-nohup bash /root/ec2-test-suite/${SUT_NAME}/scripts/03_download_test_files.sh 1>/tmp/download_test_files.log 2>&1 &
+nohup bash ${SCRIPTS}/03_download_test_files.sh 1>/tmp/download_test_files.log 2>&1 &
 
 ########################################################################################################
 ## core-to-core-latency 测试
-# bash /root/ec2-test-suite/${SUT_NAME}/scripts/02_test_core-to-core-latency.sh
+bash ${SCRIPTS}/02_test_core-to-core-latency.sh
 
 ########################################################################################################
 ## 执行基准测试(标准)
 echo "[INFO] Start to perform PTS tests ..."
-bash /root/ec2-test-suite/${SUT_NAME}/tests/standard_tests.sh
+bash ${TESTS}/standard_tests.sh
 
 ########################################################################################################
 ## 执行一些定制测试参数的 test 项目
-bash /root/ec2-test-suite/${SUT_NAME}/tests/custom_tests.sh
+bash ${TESTS}/tests/custom_tests.sh
 
 ########################################################################################################
 # 需要特殊执行脚本的 test 项目：例如修改安装脚本、特定 python 版本、特定测试选项等等。
 tests="pyperformance faiss qdrant pgvector spark-tpcds spark-tpch"
 for testname in ${tests} 
 do
-    bash ~/ec2-test-suite/${SUT_NAME}/tests/${testname}.sh
+    bash ${TESTS}/${testname}.sh
     cleanup
 done
 
