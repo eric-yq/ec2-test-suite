@@ -1,0 +1,4 @@
+sqlite mariadb 
+cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb 
+duckdb clickhouse
+faiss qdrant pgvector spark-tpcds spark-tpch

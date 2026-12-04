@@ -2,19 +2,21 @@
 
 # 标准测试
 
-source /root/.bashrc
-source /root/ec2-test-suite/pts/scripts/04_cleanup.sh
+SCRIPTS="/root/ec2-test-suite/${SUT_NAME}/scripts"
+TESTS="/root/ec2-test-suite/${SUT_NAME}/tests"
 
-# For EBS instance
-tests="sysbench stream cachebench ramspeed \
-  compress-zstd compress-lz4 blosc botan john-the-ripper openssl rustls \
-  ffmpeg x264 x265 vvenc svt-av1 rav1e tjbench graphics-magick smallpt draco perf-bench \
-  renaissance dacapobench java-scimark2 scimark2 cython-bench sonicjson simdjson \
-  redis memtier-benchmark valkey dragonflydb pogocache sqlite \
-  cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb duckdb clickhouse spark \
-  c-ray lczero stockfish arrayfire mt-dgemm libxsmm mlpack mnn whisper-cpp whisperfile opencv \
-  build-linux-kernel build-python build-wasmer build-eigen \
-  "
+source /root/.bashrc
+source ${SCRIPTS}/04_cleanup.sh
+
+# 获取SUT_NAME，即目录名
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # 绝对路径，例如 /root/ec2-test-suite/pts/tests
+PARENT_DIR=$(dirname "$SCRIPT_DIR")                        # 例如 /root/ec2-test-suite/pts
+SUT_NAME=$(basename "$PARENT_DIR")                         # pts
+# echo "$SUT_NAME"
+
+# 获取标准测试的 test 列表
+tests=$(cat ${SCRIPT_DIR}/profile/${SUT_NAME}.txt)
+# 执行标准测试
 for testname in ${tests} 
 do
     # 启动一个监控
@@ -25,9 +27,15 @@ do
     # 删除已安装的测试
     phoronix-test-suite remove-installed-test ${testname}
     rm -rf /data/pts/${testname}*
-
-    # 执行基准测试
-    FORCE_TIMES_TO_RUN=3 phoronix-test-suite batch-benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
+   
+    # 如果 tests 目录下有对应的测试脚本，则执行；否则直接运行 batch-benchmark
+    custom="$SCRIPT_DIR/${testname}.sh"
+    if [ -f "$custom" ]; then
+      bash "$custom"
+    else
+      FORCE_TIMES_TO_RUN=3 phoronix-test-suite batch-benchmark "$testname" > "${PTS_RESULT_DIR}/${name}.txt" 2>&1
+    fi
+   
     # 保存结果 URL
     echo "${testname}:" >> ${DATA_DIR}/test-report-url-summary.txt
     phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt

@@ -24,22 +24,9 @@ nohup bash ${SCRIPTS}/03_download_test_files.sh 1>/tmp/download_test_files.log 2
 bash ${SCRIPTS}/02_test_core-to-core-latency.sh
 
 ########################################################################################################
-## 执行基准测试(标准)
+## 执行测试
 echo "[INFO] Start to perform PTS tests ..."
 bash ${TESTS}/standard_tests.sh
-
-########################################################################################################
-## 执行一些定制测试参数的 test 项目
-bash ${TESTS}/tests/custom_tests.sh
-
-########################################################################################################
-# 需要特殊执行脚本的 test 项目：例如修改安装脚本、特定 python 版本、特定测试选项等等。
-tests="pyperformance faiss qdrant pgvector spark-tpcds spark-tpch"
-for testname in ${tests} 
-do
-    bash ${TESTS}/${testname}.sh
-    cleanup
-done
 
 ########################################################################################################
 echo "[INFO] Complete ALL PTS TESTS."

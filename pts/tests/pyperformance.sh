@@ -25,23 +25,8 @@ cd "$INSTALL_DIR"
 mkdir -p .local/bin/
 cp $VENV/bin/pyperformance .local/bin/
 
-cd /root/
-
-# 启动一个监控
-DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
-dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 > ${DOOL_FILE} 2>&1 &
-DOOL_PID=$!
-
 # 执行基准测试
 phoronix-test-suite batch-benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
-
-# 保存结果 URL
-echo "${testname}:" >> ${DATA_DIR}/test-report-url-summary.txt
-phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt
-grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test-report-url-summary.txt
-
-# 停止监控
-kill -9 ${DOOL_PID}
 
 # 退出python 3.11 虚拟环境
 deactivate
