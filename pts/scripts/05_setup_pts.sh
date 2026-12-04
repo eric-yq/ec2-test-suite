@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source /root/.bashrc
+source /root/.bashrc 
 
 ## 安装 Phoronix
 cd /root/

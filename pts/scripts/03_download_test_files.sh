@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source /root/.bashrc 
+
 tests="compress-zstd compress-lz4 renaissance arrayfire graphics-magick smallpt \
        ffmpeg x264 x265 vvenc svt-av1 clickhouse spark spark-tpcds spark-tpch \
        "

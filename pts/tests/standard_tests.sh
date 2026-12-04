@@ -2,21 +2,20 @@
 
 # 标准测试
 
-SCRIPTS="/root/ec2-test-suite/${SUT_NAME}/scripts"
-TESTS="/root/ec2-test-suite/${SUT_NAME}/tests"
-
-source /root/.bashrc
-source ${SCRIPTS}/04_cleanup.sh
-
 # 获取SUT_NAME，即目录名
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # 绝对路径，例如 /root/ec2-test-suite/pts/tests
 PARENT_DIR=$(dirname "$SCRIPT_DIR")                        # 例如 /root/ec2-test-suite/pts
 SUT_NAME=$(basename "$PARENT_DIR")                         # pts
-# echo "$SUT_NAME"
 
-# 获取标准测试的 test 列表
-tests=$(cat ${SCRIPT_DIR}/profile/${SUT_NAME}.txt)
-# 执行标准测试
+# 设置环境变量，引入脚本和变量等
+SCRIPTS="/root/ec2-test-suite/${SUT_NAME}/scripts"
+TESTS="/root/ec2-test-suite/${SUT_NAME}/tests"
+PROFILE="${TESTS}/profile/"
+source ${SCRIPTS}/04_cleanup.sh
+source /root/.bashrc
+
+# 获取标准测试的 test 列表，执行测试
+tests=$(cat ${PROFILE}/${SUT_NAME}.txt)
 for testname in ${tests} 
 do
     # 启动一个监控
@@ -29,7 +28,7 @@ do
     rm -rf /data/pts/${testname}*
    
     # 如果 tests 目录下有对应的测试脚本，则执行；否则直接运行 batch-benchmark
-    custom="$SCRIPT_DIR/${testname}.sh"
+    custom="${TESTS}/${testname}.sh"
     if [ -f "$custom" ]; then
       bash "$custom"
     else
