@@ -15,10 +15,6 @@ tests="sysbench stream cachebench ramspeed \
   c-ray lczero stockfish arrayfire mt-dgemm libxsmm mlpack mnn whisper-cpp whisperfile opencv \
   build-linux-kernel build-python build-wasmer build-eigen \
   "
-# For local SSD instance
-# tests="sqlite cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb 
-#   duckdb clickhouse"
-
 for testname in ${tests} 
 do
     # 启动一个监控
