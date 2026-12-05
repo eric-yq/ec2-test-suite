@@ -1,2 +1,3 @@
 stream
 pgbench
+mariadb

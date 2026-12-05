@@ -9,5 +9,7 @@ testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含�
 PRESET_OPTIONS_VALUES=" \
 ${testname}.scaling-factor=100; \
 ${testname}.clients=1,50;" \
+PRESET_OPTIONS=" \
+${testname}.run-mode=Read Only,Read Write;" \
 FORCE_TIMES_TO_RUN=1 \
   phoronix-test-suite benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
