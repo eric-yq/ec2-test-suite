@@ -16,6 +16,7 @@ source /root/.bashrc
 
 # 获取标准测试的 test 列表，执行测试
 tests=$(cat ${PROFILE}/${SUT_NAME}.txt)
+echo "[Info] Following tests will be performed: $tests"
 for testname in ${tests} 
 do
     # 启动一个监控
@@ -24,7 +25,7 @@ do
     DOOL_PID=$!
 
     # 删除已安装的测试
-    phoronix-test-suite remove-installed-test ${testname}
+    phoronix-test-suite remove-installed-test ${testname} > /dev/null
     rm -rf /data/pts/${testname}*
    
     # 如果 tests 目录下有对应的测试脚本，则执行；否则直接运行 batch-benchmark
