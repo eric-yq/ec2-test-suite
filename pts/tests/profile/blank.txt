@@ -1,3 +1,5 @@
 stream
 pgbench
 mariadb
+spark-tpcds
+spark-tpch
