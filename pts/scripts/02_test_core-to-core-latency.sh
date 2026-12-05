@@ -2,8 +2,8 @@
 
 source /root/.bashrc
 
-cargo install core-to-core-latency
-python3 -m pip install cython numpy pandas matplotlib
+cargo install core-to-core-latency > /dev/null
+python3 -m pip install cython numpy pandas matplotlib > /dev/null
 curl -o ~/heatmap.py https://raw.githubusercontent.com/eric-yq/ec2-test-suite/refs/heads/main/tools/heatmap.py
 ## 测试 core-to-core-latency，并通过 heatmap.py 生成热力图，执行3次。
 cpu_model=$(dmidecode -t Processor | grep -i Version | awk -F':'  '{print $2}' | sed s"/^ //g")

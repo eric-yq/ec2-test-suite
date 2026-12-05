@@ -115,3 +115,6 @@ VENV=/root/venv-py311
 [ -d "$VENV" ] || python3.11 -m venv "$VENV" > /dev/null
 echo "export VENV=/root/venv-py311" >> /root/.bashrc
 source /root/.bashrc
+source "$VENV/bin/activate"
+pip install -U pip setuptools wheel > /dev/null
+deactivate

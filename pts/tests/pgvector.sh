@@ -7,7 +7,7 @@ testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含�
 ################################################################################################
 # 进入 python 3.11虚拟环境
 source "$VENV/bin/activate"
-pip install "psycopg[binary]"
+pip install "psycopg[binary]" > /dev/null
 phoronix-test-suite info pts/pgvector-1.0.0 
 
 # 修改安装脚本

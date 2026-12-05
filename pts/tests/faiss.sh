@@ -7,8 +7,8 @@ testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含�
 ################################################################################################
 # 进入 python 3.11虚拟环境
 source "$VENV/bin/activate"
-dnf install -y python3.11-devel swig openblas-devel
-pip install numpy faiss-cpu
+dnf install -y python3.11-devel swig openblas-devel > /dev/null
+pip install numpy faiss-cpu > /dev/null
 
 # 执行基准测试
 phoronix-test-suite batch-benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt

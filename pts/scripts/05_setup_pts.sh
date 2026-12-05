@@ -4,7 +4,8 @@ source /root/.bashrc
 
 ## 安装 Phoronix
 cd /root/
-wget https://github.com/phoronix-test-suite/phoronix-test-suite/releases/download/v10.8.4/phoronix-test-suite-10.8.4.tar.gz
+URL="https://github.com/phoronix-test-suite/phoronix-test-suite/releases/download/v10.8.4/phoronix-test-suite-10.8.4.tar.gz"
+wget -nv $URL  > /dev/null
 tar zxf phoronix-test-suite-10.8.4.tar.gz
 cd phoronix-test-suite/pts-core/commands/
 cp ./batch_setup.php ./batch_setup.php.original.bak

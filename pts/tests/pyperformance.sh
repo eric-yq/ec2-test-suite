@@ -7,7 +7,6 @@ testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含�
 ################################################################################################
 # 进入 python 3.11虚拟环境
 source "$VENV/bin/activate"
-pip install -U pip setuptools wheel
 
 # 删除已安装的测试
 phoronix-test-suite remove-installed-test ${testname}
