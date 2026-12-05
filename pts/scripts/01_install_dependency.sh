@@ -38,7 +38,7 @@ cp -rf /usr/local/bin/aws /usr/bin/aws
 aws --version
 
 # 主要流程
-install_al2023_dependencies
+install_al2023_dependencies > /dev/null
 
 # 如果有本地 SSD 盘，则设置磁盘lvm stripe，会自动挂载在 /data 目录。
 cd /root/
@@ -91,23 +91,27 @@ numactl -H > ${CFG_DIR}/cfg_numactl-H.txt
 uname -a > ${CFG_DIR}/cfg_uname-a.txt
 
 # 安装新测试项目需要的软件包
-python3 -m pip install sklearn scons
+python3 -m pip install sklearn scons > /dev/null
 DOWNLOAD_FILE="ffmpeg-master-latest-linux$([ "$(uname -m)" = "aarch64" ] && echo "arm" || echo "")64-gpl"
 DOWNLOAD_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
-wget -nv ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz
+wget -nv ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz > /dev/null
 cp ${DOWNLOAD_FILE}/bin/ffmpeg /usr/local/bin/ && rm -rf ${DOWNLOAD_FILE}*
 
 # 安装 sysbench
 cd /root/
 rpm -Uvh https://repo.mysql.com//mysql80-community-release-el9.rpm
-yum install -yq mysql-devel mysql-community-client --nogpgcheck
-wget -nv https://github.com/akopytov/sysbench/archive/refs/tags/1.0.20.tar.gz
+yum install -yq mysql-devel mysql-community-client --nogpgcheck > /dev/null
+wget -nv https://github.com/akopytov/sysbench/archive/refs/tags/1.0.20.tar.gz > /dev/null
 tar zxf 1.0.20.tar.gz && rm -rf 1.0.20.tar.gz && cd sysbench-1.0.20
-./autogen.sh && ./configure --with-mysql && make -j && make install && sysbench --version
+./autogen.sh > /dev/null && \
+./configure --with-mysql > /dev/null && \
+make -j $(nproc) > /dev/null && \
+make install > /dev/null && \
+sysbench --version
 
 # 创建 python3.11 的 venv 环境
-yum install -yq python3.11*
+yum install -yq python3.11* > /dev/null
 VENV=/root/venv-py311
-[ -d "$VENV" ] || python3.11 -m venv "$VENV"
+[ -d "$VENV" ] || python3.11 -m venv "$VENV" > /dev/null
 echo "export VENV=/root/venv-py311" >> /root/.bashrc
 source /root/.bashrc
