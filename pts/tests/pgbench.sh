@@ -7,8 +7,8 @@ testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含�
 ################################################################################################
 # 执行基准测试
 PRESET_OPTIONS_VALUES=" \
- ${testname}.scaling-factor=100; \
- ${testname}.clients=1,50" \
+ ${testname}.scaling-factor=100,1000; \
+ ${testname}.clients=1,50,100,250" \
 PRESET_OPTIONS=" \
  ${testname}.run-mode=Read Only,Read Write" \
 FORCE_TIMES_TO_RUN=1 \
