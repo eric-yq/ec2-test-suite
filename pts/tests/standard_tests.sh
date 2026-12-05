@@ -30,9 +30,11 @@ do
     # 如果 tests 目录下有对应的测试脚本，则执行；否则直接运行 batch-benchmark
     custom="${TESTS}/${testname}.sh"
     if [ -f "$custom" ]; then
+      echo "[Info] Perform customized test script: $custom"
       bash "$custom"
     else
-      FORCE_TIMES_TO_RUN=3 phoronix-test-suite batch-benchmark "$testname" > "${PTS_RESULT_DIR}/${name}.txt" 2>&1
+      echo "[Info] Perform standard phoronix batch-benchmark $testname"
+      FORCE_TIMES_TO_RUN=3 phoronix-test-suite batch-benchmark "$testname" > "${PTS_RESULT_DIR}/${testname}.txt" 2>&1
     fi
    
     # 保存结果 URL
