@@ -21,7 +21,6 @@ for testname in ${tests}
 do
     # 启动一个监控，持续写到个相同的文件中
     DOOL_FILE="${PTS_RESULT_DIR}/dool-all.txt"
-    echo >> ${DOOL_FILE}
     echo "[Info] dool monitor records for test: ${testname}" >> ${DOOL_FILE}
     dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 30 >> ${DOOL_FILE} 2>&1 &
     DOOL_PID=$!
@@ -52,6 +51,8 @@ do
     grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test-report-url-summary.txt
     
     # 停止监控
+    echo >> ${DOOL_FILE}
+    echo >> ${DOOL_FILE}
     kill -9 ${DOOL_PID}
     cleanup
 done
