@@ -1,4 +1,3 @@
-pgbench
-mariadb
-spark-tpcds
-spark-tpch
+stream
+sysbench
+primesieve
