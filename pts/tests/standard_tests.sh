@@ -22,6 +22,7 @@ do
     # 启动一个监控，持续写到个相同的文件中
     DOOL_FILE="${PTS_RESULT_DIR}/dool-all.txt"
     echo >> ${DOOL_FILE}
+    echo "[Info] dool monitor records for test: ${testname}" >> ${DOOL_FILE}
     dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 30 >> ${DOOL_FILE} 2>&1 &
     DOOL_PID=$!
 
@@ -41,7 +42,13 @@ do
    
     # 保存结果 URL
     echo "${testname}:" >> ${DATA_DIR}/test-report-url-summary.txt
-    phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt
+    # phoronix-test-suite info ${testname} | grep "Description: "  >> ${DATA_DIR}/test-report-url-summary.txt
+    # 读取描述
+    P=$(ls -d /var/lib/phoronix-test-suite/test-profiles/pts/${testname}-[0-9]* 2>/dev/null | sort -V | tail -1)
+    desc=$(grep -m1 -oP '(?<=<Description>).*(?=</Description>)' "$P/test-definition.xml")
+    echo "Description: $desc" >> ${DATA_DIR}/test-report-url-summary.txt
+    echo >> ${DATA_DIR}/test-report-url-summary.txt
+    # 整合结果
     grep "Results Uploaded To" ${PTS_RESULT_DIR}/${testname}.txt >> ${DATA_DIR}/test-report-url-summary.txt
     
     # 停止监控
