@@ -49,15 +49,23 @@ git clone https://github.com/eric-yq/ec2-test-suite.git
 # ./spark-tpc-bench.sh -b tpcds -s 1000 -i 3
 # ./spark-tpc-bench.sh -b tpch  -s 1000 -i 3
 
-SF=3
-# 执行
-echo "[Info] Start to run Spark TPC-H (SF=1000) benchmark ... "
+## 测试数据量：i8gd.4xlarge 建议 SF=1000，r8gd.4xlarge 或其他 EBS 实例建议 SF=300
+ITYPE=$(ec2-metadata --quiet --instance-type 2>/dev/null)
+case "$ITYPE" in
+  i8g.4xlarge) DEFAULT_SF=1000 ;;
+  *)            DEFAULT_SF=300  ;;
+esac
+SF=${SF:-$DEFAULT_SF}        # 运行前设置了 SF 就用你设的值，比如 SF=100 ./xxx.sh
+echo "[Info] 实例 $ITYPE，测试数据量 SF=$SF"
+# 执行 TPC-H
 bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpch  -s $SF -i 3
-sleep 60
-echo "[Info] Start to run Spark TPC-DS (SF=1000) benchmark ... "
+# 执行 TPC-DS
 bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpcds -s $SF -i 3
-
 
 ## Disable 服务，这样 reboot 后不会再次执行
 # systemctl disable userdata.service
 
+# 停止实例
+INSTANCE_ID=$(ec2-metadata --quiet --instance-id)
+REGION_ID=$(ec2-metadata --quiet --region)
+aws ec2 terminate-instances --instance-ids "${INSTANCE_ID}" --region "${REGION_ID}"
