@@ -51,11 +51,12 @@ git clone https://github.com/eric-yq/ec2-test-suite.git
 
 SF=3
 # 执行
+echo "[Info] Start to run Spark TPC-H (SF=1000) benchmark ... "
+bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpch  -s $SF -i 3
+sleep 60
 echo "[Info] Start to run Spark TPC-DS (SF=1000) benchmark ... "
 bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpcds -s $SF -i 3
-sleep 60
-echo "[Info] Start to run Spark TPC-H (SF=1000) benchmark ... "
-bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpch. -s $SF -i 3
+
 
 ## Disable 服务，这样 reboot 后不会再次执行
 # systemctl disable userdata.service
