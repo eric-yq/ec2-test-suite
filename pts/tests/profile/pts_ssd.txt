@@ -1,3 +1,3 @@
-sqlite cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb 
-duckdb clickhouse faiss qdrant pgvector spark-tpcds spark-tpch
+cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb 
+qdrant pgvector duckdb clickhouse spark spark-tpcds spark-tpch
 mariadb pgbench
