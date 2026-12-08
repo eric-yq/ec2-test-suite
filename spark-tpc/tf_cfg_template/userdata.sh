@@ -46,8 +46,9 @@ yum install -yq git
 cd /root/
 git clone https://github.com/eric-yq/ec2-test-suite.git
 
-# ./spark-tpc-bench.sh -b tpcds -s 1000 -i 3
+# 示例：分别执行 tpch 和 tpcds 的 sf=1000 benchmark
 # ./spark-tpc-bench.sh -b tpch  -s 1000 -i 3
+# ./spark-tpc-bench.sh -b tpcds -s 1000 -i 3
 
 ## 测试数据量：i8gd.4xlarge 建议 SF=1000，r8gd.4xlarge 或其他 EBS 实例建议 SF=300
 ITYPE=$(ec2-metadata --quiet --instance-type 2>/dev/null)
