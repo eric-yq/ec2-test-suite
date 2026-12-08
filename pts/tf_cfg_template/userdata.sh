@@ -48,4 +48,4 @@ cd ec2-test-suite/${SUT_NAME}
 bash install-sut.sh ${SUT_NAME}
 
 ## Disable 服务，这样 reboot 后不会再次执行
-# systemctl disable userdata.service
+systemctl disable userdata.service
