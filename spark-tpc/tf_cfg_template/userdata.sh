@@ -27,49 +27,36 @@ WantedBy=multi-user.target
 EOF
     # 启用服务
     systemctl daemon-reload
-    systemctl enable userdata.service
+    # systemctl enable userdata.service
     
     echo "已创建并启用 systemd 服务 userdata.service"
 
-    ### 等待 600 秒再执行 userdata 脚本
-    sleep 600
+    ### 等待 60 秒再执行 userdata 脚本
+    sleep 60
     systemctl start userdata.service
     exit 0
 fi
-
-################################################################################################################ 
+#####################################################################################
 
 SUT_NAME="SUT_XXX"
 
-apt install -y unzip amazon-ec2-utils
-
-# 配置 AWSCLI
-cd /root/
-ARCH=$(arch)
-curl "https://awscli.amazonaws.com/awscli-exe-linux-${ARCH}.zip" -o "awscliv2.zip"
-unzip -q awscliv2.zip
-./aws/install
-cp -rf /usr/local/bin/aws /usr/bin/aws
-aws --version
-
-# aws_ak_value="akxxx"
-# aws_sk_value="skxxx"
-# Ubuntu下 ec2-metadata 没有 --region 参数
-# aws_region_name=$(ec2-metadata --quiet --region)
-# Ubuntu 下还是用 cloud-init , 
-# aws_region_name=$(cloud-init query region)
-# aws configure set aws_access_key_id ${aws_ak_value}
-# aws configure set aws_secret_access_key ${aws_sk_value}
-# aws configure set default.region ${aws_region_name}
-# aws_s3_bucket_name=$(aws s3 ls | awk '{print $3}' | grep ec2-core-benchmark | head -1)
+yum install -yq git
 
 ## 获取代码
 cd /root/
 git clone https://github.com/eric-yq/ec2-test-suite.git
 
+# ./spark-tpc-bench.sh -b tpcds -s 1000 -i 3
+# ./spark-tpc-bench.sh -b tpch  -s 1000 -i 3
+
+SF=3
 # 执行
-bash ec2-test-suite/${SUT_NAME}/install-sut.sh
+echo "[Info] Start to run Spark TPC-DS (SF=1000) benchmark ... "
+bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpcds -s $SF -i 3
+sleep 60
+echo "[Info] Start to run Spark TPC-H (SF=1000) benchmark ... "
+bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpch. -s $SF -i 3
 
 ## Disable 服务，这样 reboot 后不会再次执行
-systemctl disable userdata.service
+# systemctl disable userdata.service
 
