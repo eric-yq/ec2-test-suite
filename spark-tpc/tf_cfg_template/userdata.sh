@@ -50,10 +50,10 @@ git clone https://github.com/eric-yq/ec2-test-suite.git
 # ./spark-tpc-bench.sh -b tpch  -s 1000 -i 3
 # ./spark-tpc-bench.sh -b tpcds -s 1000 -i 3
 
-## 测试数据量：i8gd.4xlarge 建议 SF=1000，r8gd.4xlarge 或其他 EBS 实例建议 SF=300
+## 测试数据量：i8gd.4xlarge 等实例建议 SF=1000，r8gd.4xlarge 或其他 EBS 实例建议 SF=300
 ITYPE=$(ec2-metadata --quiet --instance-type 2>/dev/null)
 case "$ITYPE" in
-  i8g.4xlarge) DEFAULT_SF=1000 ;;
+  i4i.4xlarge|i7i.4xlarge|i8g.4xlarge|i9g.4xlarge) DEFAULT_SF=1000 ;;
   *)            DEFAULT_SF=300  ;;
 esac
 SF=${SF:-$DEFAULT_SF}        # 运行前设置了 SF 就用你设的值，比如 SF=100 ./xxx.sh
