@@ -59,4 +59,4 @@ echo $MONGO_URL
 sudo apt install python3-pip -y
 pip3 install dool --break-system-packages
 sudo ln -s /home/ubuntu/.local/bin/dool /usr/local/bin/dool 
-dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60
+dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60

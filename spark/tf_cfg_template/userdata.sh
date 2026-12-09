@@ -93,7 +93,7 @@ java -version
 # 启动 dool 监控
 sudo pip3 install dool
 DOOL_FILE="/tmp/dool-sut.txt"
-nohup dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 \
+nohup dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 \
   1> ${DOOL_FILE} 2>&1 &
 
 # 安装 Scala

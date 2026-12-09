@@ -59,10 +59,10 @@ for combo in "${FULL_TESTS[@]}"; do
     ## 启动一个后台进程，执行dool命令，获取系统性能信息
     DOOL_FILE="${RESULT_PATH}/${RACE_ID}_dool-sut.txt"
     ssh -o StrictHostKeyChecking=no -i ~/.aws/${KEY_NAME}.pem ec2-user@${IPADDR} \
-      "dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60" \
+      "dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60" \
       1>> ${DOOL_FILE} 2>&1 &
     DOOL_FILE_LOADGEN="${RESULT_PATH}/${RACE_ID}_dool-loadgen.txt"
-    nohup dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 \
+    nohup dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 \
       1>> ${DOOL_FILE_LOADGEN} 2>&1 &
 
     esrally race \

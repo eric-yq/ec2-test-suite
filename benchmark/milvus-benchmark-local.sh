@@ -18,7 +18,7 @@ RESULT_FILE="${RESULT_PATH}/${SUT_NAME}_${INSTANCE_TYPE}_${OS_TYPE}_${SUT_IP_ADD
 
 ## 启动一个后台进程，执行dool命令，获取系统性能信息
 DOOL_FILE="${RESULT_PATH}/${SUT_NAME}_${INSTANCE_TYPE}_${OS_TYPE}_${SUT_IP_ADDR}_${CASE_TYPE}_dool-sut.txt"
-dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 1>> ${DOOL_FILE} 2>&1 &
+dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 1>> ${DOOL_FILE} 2>&1 &
 
 echo "Test Detail on $(date)====================================================================================" >> ${RESULT_FILE}
 echo "Start to perform test: SUT_IP_ADDR=${1}, CASE_TYPE=${2}" >> ${RESULT_FILE}

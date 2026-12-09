@@ -1,3 +1,2 @@
 cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb 
-qdrant pgvector duckdb clickhouse spark spark-tpcds spark-tpch
-mariadb pgbench
+faiss qdrant pgvector duckdb clickhouse spark-tpch spark-tpcds spark pgbench

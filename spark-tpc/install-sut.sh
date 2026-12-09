@@ -312,7 +312,7 @@ spark_submit() {
 # ----------------------------- dool 监控 ------------------------------------
 DOOL_PID=""
 dool_start() {   # $1 = 输出文件
-  dool --nocolor --cpu --sys --mem --net --net-packets --disk --io --time --bits 60 > "$1" 2>&1 &
+  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 > "$1" 2>&1 &
   DOOL_PID=$!
   log "dool 监控开始 → $1"
 }

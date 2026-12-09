@@ -20,7 +20,7 @@ for testname in ${tests}
 do
     # 启动一个监控
     DOOL_FILE="${PTS_RESULT_DIR}/${testname}-dool.txt"
-    dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 30 > ${DOOL_FILE} 2>&1 &
+    dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 30 > ${DOOL_FILE} 2>&1 &
     DOOL_PID=$!
     # 执行基准测试
     FORCE_TIMES_TO_RUN=3 phoronix-test-suite batch-benchmark ${testname} --result-file=${results} \

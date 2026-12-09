@@ -296,7 +296,7 @@ RUN_RESULT_FILE="${RESULT_PATH}/${SUT_NAME}_run_sf${SF}.txt"
 
 ## 启动一个后台进程，执行dool命令，获取系统性能信息
 DOOL_FILE="${RESULT_PATH}/${SUT_NAME}_${INSTANCE_TYPE}_${IPADDR}_dool.txt"
-dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 720 1> ${DOOL_FILE} 2>&1 &
+dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 720 1> ${DOOL_FILE} 2>&1 &
 
 # 准备 tpch 数据
 tiup bench tpch --sf=${SF} --dropdata --threads $(nproc) prepare > ${PREPARE_RESULT_FILE} 2>&1

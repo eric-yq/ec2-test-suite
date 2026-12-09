@@ -24,7 +24,7 @@ OPTS="-s ${SUT_IP_ADDR} -p $PORT -t $THREADS -c $CONNECTIONS --test-time=180 --d
 ## 启动一个后台进程，执行dool命令，获取系统性能信息
 DOOL_FILE="${RESULT_PATH}/${SUT_NAME}_${INSTANCE_TYPE}_${SUT_IP_ADDR}_${PORT}_t${THREADS}_c${CONNECTIONS}_dool.txt"
 ssh -o StrictHostKeyChecking=no -i ~/.ssh/ericyq-global.pem ec2-user@${SUT_IP_ADDR} \
-  "dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 60 16" \
+  "dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 16" \
   1> ${DOOL_FILE} 2>&1 &
 
 # 执行benchmark

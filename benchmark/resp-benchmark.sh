@@ -25,11 +25,11 @@ ping -q -c 60 ${INSTANCE_IP_MASTER} >> ${DOOL_FILE}
 echo "==========================================" >> ${DOOL_FILE}
 # 启动监控: sut
 ssh -o StrictHostKeyChecking=no -i ~/.aws/${KEY_NAME}.pem ec2-user@${SUT_IP_ADDR} \
-  "dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 10" \
+  "dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 10" \
   1>> ${DOOL_FILE} 2>&1 &
 # 启动监控:loadgen
 DOOL_FILE_LOADGEN="${RESULT_PATH}/${SUT_NAME}_${INSTANCE_TYPE}_${OS_TYPE}_${INSTANCE_IP_MASTER}_dool-loadgen.txt"
-nohup dool --cpu --sys --mem --net --net-packets --disk --io --proc-count --time --bits 10 \
+nohup dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 10 \
   1>> ${DOOL_FILE_LOADGEN} 2>&1 &
 
 # 定义测试命令

@@ -20,3 +20,6 @@ cd /root/phoronix-test-suite/
 ## following command use /usr/share/phoronix-test-suite/pts-core/commands/batch_setup.php
 phoronix-test-suite batch-setup
 sleep 3
+
+# 从 OpenBenchmarking 拉取最新的 profile 列表
+phoronix-test-suite openbenchmarking-refresh
