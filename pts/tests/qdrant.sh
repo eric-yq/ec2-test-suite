@@ -33,7 +33,7 @@ phoronix-test-suite remove-installed-test ${testname}
 rm -rf /data/pts/${testname}*
 
 # 安装
-phoronix-test-suite install pts/qdrant-1.0.0
+phoronix-test-suite install pts/qdrant-1.0.0 > ${PTS_RESULT_DIR}/${testname}.txt
 
 # 修改测试脚本
 INSTALL_DIR=/data/pts/qdrant-1.0.0
@@ -65,7 +65,7 @@ chmod +x qdrant
 # cat qdrant
 
 # 执行基准测试
-phoronix-test-suite batch-benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
+phoronix-test-suite batch-benchmark ${testname} >> ${PTS_RESULT_DIR}/${testname}.txt
 
 # 退出python 3.11 虚拟环境
 deactivate

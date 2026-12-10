@@ -23,15 +23,15 @@ rm -rf mariadb_
 tar -xf mariadb-12.3.0.tar.gz
 mkdir ~/mariadb_
 cd mariadb-12.3.0/BUILD/
-cmake -DCMAKE_INSTALL_PREFIX=$HOME/mariadb_ -DCMAKE_BUILD_TYPE=Release -DWITHOUT_ROCKSDB=1 ..
+cmake -DCMAKE_INSTALL_PREFIX=$HOME/mariadb_ -DCMAKE_BUILD_TYPE=Release -DWITHOUT_ROCKSDB=1 .. > /dev/null
 if [ "$OS_TYPE" = "BSD" ]
 then
-	gmake -j $NUM_CPU_CORES
+	gmake -j $NUM_CPU_CORES > /dev/null
 else
-	make -j $NUM_CPU_CORES
+	make -j $NUM_CPU_CORES  > /dev/null
 fi
 export PATH=$HOME/mariadb_/bin/:$HOME/mariadb-12.3.0/BUILD/extra/:$PATH
-make install
+make install  > /dev/null
 echo $? > ~/install-exit-status
 
 cd ~/mariadb_

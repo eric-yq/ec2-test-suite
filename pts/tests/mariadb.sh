@@ -25,7 +25,7 @@ phoronix-test-suite remove-installed-test ${testname_local}
 rm -rf ${INSTALL_DIR_NEW}
 
 # 安装
-phoronix-test-suite install ${testname_local}
+phoronix-test-suite install ${testname_local} > ${PTS_RESULT_DIR}/${testname}.txt
 
 ################################################################################################
 # 执行基准测试: 5*6=30 tests
@@ -33,7 +33,7 @@ yes | PRESET_OPTIONS_VALUES=" \
  ${testname}.threads=16,32; \
  ${testname}.Test=oltp_read_write,oltp_read_only,oltp_point_select,oltp_update_index" \
 FORCE_TIMES_TO_RUN=1 \
- phoronix-test-suite benchmark ${testname_local} > ${PTS_RESULT_DIR}/${testname}.txt
+ phoronix-test-suite benchmark ${testname_local} >> ${PTS_RESULT_DIR}/${testname}.txt
 
 
 # yes | PRESET_OPTIONS_VALUES=" \
