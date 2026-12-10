@@ -48,7 +48,9 @@ if [ "$(whoami)" = "root" ] ; then
 else
     USER_OPT=""
 fi
-MYSQLD_OPTS="--no-defaults --innodb-log-file-size=1G --innodb-buffer-pool-size=${RAM8P}M --query-cache-size=64M --max_connections=8200 --max-heap-table-size=512M --tmp-table-size=2G $USER_OPT --datadir=$HOME/mariadb_/.data"
+# MYSQLD_OPTS="--no-defaults --innodb-log-file-size=1G --innodb-buffer-pool-size=${RAM8P}M --query-cache-size=64M --max_connections=8200 --max-heap-table-size=512M --tmp-table-size=2G $USER_OPT --datadir=$HOME/mariadb_/.data"
+# 20261210: 根据 150G 数据量进行优化
+MYSQLD_OPTS="--no-defaults --innodb-buffer-pool-size=${RAM8P}M --innodb-log-file-size=8G --innodb-log-buffer-size=256M --innodb-flush-method=O_DIRECT --innodb-io-capacity=10000 --innodb-io-capacity-max=20000 --query-cache-type=0 --query-cache-size=0 --max_connections=8200 --max-prepared-stmt-count=1048576 --max-heap-table-size=512M --tmp-table-size=2G $USER_OPT --datadir=$HOME/mariadb_/.data"
 
 ./scripts/mariadb-install-db --no-defaults --user=$DBUSER --innodb-log-file-size=1G --innodb-buffer-pool-size=${RAM8P}M --query-cache-size=64M --max-heap-table-size=512M --tmp-table-size=2G --basedir=$HOME/mariadb_ --ldata=$HOME/mariadb_/.data
 ./bin/mariadbd-safe $MYSQLD_OPTS &
