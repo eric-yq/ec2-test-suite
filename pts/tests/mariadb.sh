@@ -32,10 +32,10 @@ phoronix-test-suite install ${testname_local} > ${PTS_RESULT_DIR}/${testname}.tx
 ################################################################################################
 # 执行基准测试: 4*6=24 tests，每个 test 10*3 分钟，总计 12 小时
 yes | PRESET_OPTIONS_VALUES=" \
- ${testname_local}.threads=1,16,32,64" \
+ ${testname_local}.threads=64" \
 PRESET_OPTIONS=" \
  ${testname_local}.Test=oltp_read_write,oltp_read_only,oltp_write_only,oltp_point_select,oltp_update_non_index,oltp_update_index" \
-FORCE_TIMES_TO_RUN=3 \
+FORCE_TIMES_TO_RUN=1 \
  phoronix-test-suite benchmark ${testname_local} >> ${PTS_RESULT_DIR}/${testname}.txt
 
 
