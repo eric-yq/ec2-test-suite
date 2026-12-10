@@ -30,7 +30,7 @@ rm -rf ${INSTALL_DIR_NEW}
 phoronix-test-suite install ${testname_local} > ${PTS_RESULT_DIR}/${testname}.txt
 
 ################################################################################################
-# 执行基准测试: 5*6=30 tests
+# 执行基准测试: 4*6=24 tests，每个 test 10*3 分钟，总计 12 小时
 yes | PRESET_OPTIONS_VALUES=" \
  ${testname_local}.threads=1,16,32,64" \
 PRESET_OPTIONS=" \
