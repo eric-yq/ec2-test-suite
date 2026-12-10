@@ -6,11 +6,6 @@ SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")             # 完整脚本名称 tes
 testname=${SCRIPT_FILE%.*}                       # 文件名 testname，不包含扩展名 sh
 testname_local="${testname}-ec2"
 
-SRC="${SCRIPT_DIR}/local/${testname_local}.sh"
-
-# echo "[Info] SCRIPT_DIR: ${SCRIPT_DIR}"
-# echo "[Info] SRC       : ${SRC}"
-
 ################################################################################################
 # 获取最新版本的 profile: 例如 pts/mariadb-1.2.0
 TEST=$(phoronix-test-suite info ${testname} | awk '/Run Identifier:/{print $NF; exit}')
@@ -21,6 +16,7 @@ INSTALL_DIR=/data/${TEST}
 # 修改为使用定制化的 profile: local/mariadb-ec2
 PROFILE_DIR_NEW=${PROFILE_ROOT}/local/${testname_local}
 INSTALL_DIR_NEW=/data/local/${testname_local}
+SRC="${SCRIPT_DIR}/local/${testname_local}.sh"
 cp -r ${PROFILE_DIR} ${PROFILE_DIR_NEW}
 cp -f "$SRC" "$PROFILE_DIR_NEW/" && echo "[Info] 已复制 ${SRC} → ${PROFILE_DIR_NEW}/"
 
@@ -31,7 +27,8 @@ rm -rf ${INSTALL_DIR_NEW}
 # 安装
 phoronix-test-suite install ${testname_local}
 
-# 执行基准测试：5*6=30 tests
+################################################################################################
+# 执行基准测试: 5*6=30 tests
 yes | PRESET_OPTIONS_VALUES=" \
  ${testname}.threads=16,32; \
  ${testname}.Test=oltp_read_write,oltp_read_only,oltp_point_select,oltp_update_index" \
