@@ -91,7 +91,8 @@ numactl -H > ${CFG_DIR}/cfg_numactl-H.txt
 uname -a > ${CFG_DIR}/cfg_uname-a.txt
 
 # 安装新测试项目需要的软件包
-python3 -m pip install sklearn scons > /dev/null
+# python3 -m pip install sklearn scons > /dev/null
+pip3 install sklearn scons > /dev/null
 DOWNLOAD_FILE="ffmpeg-master-latest-linux$([ "$(uname -m)" = "aarch64" ] && echo "arm" || echo "")64-gpl"
 DOWNLOAD_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
 wget -nv ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz > /dev/null

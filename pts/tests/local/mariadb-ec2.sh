@@ -14,10 +14,12 @@
 # 建议复制成本地 profile（如 local/mariadb-150g）后再改，避免被官方版本覆盖
 # =============================================================================
 
-SB_TABLES=64                 # sysbench 表数量
-SB_TABLE_SIZE=10000000       # 每张表行数（64 × 1000 万 ≈ 150 GB）
-SB_WARMUP=120                # 预热时长（秒，不计入结果）
-SB_TIME=600                  # 正式测试时长（秒）
+SB_TABLES=10             # sysbench 表数量
+SB_TABLE_SIZE=1000000     # 每张表行数（64 × 1000 万 ≈ 150 GB）
+# SB_TABLES=64               # sysbench 表数量
+# SB_TABLE_SIZE=10000000     # 每张表行数（64 × 1000 万 ≈ 150 GB）
+SB_WARMUP=120              # 预热时长（秒，不计入结果）
+SB_TIME=600                # 正式测试时长（秒）
 
 rm -rf mariadb_
 tar -xf mariadb-12.3.0.tar.gz
