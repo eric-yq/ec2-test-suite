@@ -70,7 +70,7 @@ cd ~
 # ---- 生成运行脚本 ----
 # 不带引号的 heredoc：$HOME / $DBUSER / $MYSQLD_OPTS / $SB_* 在安装时展开写入；
 # 带反斜杠的 \$1 \$2 \$LOG_FILE \$(...) 留到运行时取值
-cat > mariadb <<EOF
+cat > mariadb-ec2 <<EOF
 #!/bin/sh
 cd $HOME/mariadb_
 # 1. 关掉可能在运行的实例
@@ -97,4 +97,4 @@ echo \$? > ~/test-exit-status
 # 6. 关库，释放内存给下一个组合
 ./bin/mariadb-admin -u $DBUSER -pphoronix shutdown > /dev/null 2>&1
 EOF
-chmod +x mariadb
+chmod +x mariadb-ec2

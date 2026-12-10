@@ -1,16 +1,15 @@
 #!/bin/bash
 
 source /root/.bashrc
-SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")   # 完整脚本名称 testname.sh
-testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含扩展名 sh
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   ## .../pts/tests 目录
+SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")             # 完整脚本名称 testname.sh
+testname=${SCRIPT_FILE%.*}                       # 文件名 testname，不包含扩展名 sh
 testname_local="${testname}-ec2"
 
-SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   ## .../pts/tests 目录
-SRC="${SCRIPT_DIR}/local/${testname_new}.sh"
+SRC="${SCRIPT_DIR}/local/${testname_local}.sh"
 
-echo "[Info] SCRIPT_DIR: ${SCRIPT_DIR}"
-echo "[Info] SRC       : ${SRC}"
-
+# echo "[Info] SCRIPT_DIR: ${SCRIPT_DIR}"
+# echo "[Info] SRC       : ${SRC}"
 
 ################################################################################################
 # 获取最新版本的 profile: 例如 pts/mariadb-1.2.0
