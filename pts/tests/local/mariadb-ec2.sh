@@ -92,8 +92,8 @@ for i in \$(seq 180); do ./bin/mariadb-admin -u $DBUSER -pphoronix ping > /dev/n
 # 4. 冷缓存开始（需要 root）
 sync; [ "\$(id -u)" -eq 0 ] && echo 3 > /proc/sys/vm/drop_caches
 
-# 5. 运行测试
-sysbench \$1 --threads=\$2 --warmup-time=$SB_WARMUP --time=$SB_TIME --rand-type=uniform --db-driver=mysql \\
+# 5. 运行测试:--warmup-time=$SB_WARMUP 无效参数
+sysbench \$1 --threads=\$2 --time=$SB_TIME --rand-type=uniform --db-driver=mysql \\
   --mysql-db=sbtest --mysql-host=localhost --mysql-user=$DBUSER --mysql-password=phoronix \\
   --mysql-socket=/tmp/mysql.sock run --tables=$SB_TABLES --table-size=$SB_TABLE_SIZE > \$LOG_FILE 2>&1
 echo \$? > ~/test-exit-status
