@@ -115,6 +115,7 @@ if sudo xfs_info "$LV_PATH" &>/dev/null 2>&1; then
 else
     echo "  格式化 XFS（性能最大化参数）..."
     sudo mkfs.xfs -f \
+        -m reflink=1 \
         -d su="${STRIPE_SIZE}",sw="${NUM_DISKS}" \
         -l size="${XFS_LOG_SIZE}",su="${STRIPE_SIZE}",lazy-count=1 \
         -i size=512 \
