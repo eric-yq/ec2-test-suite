@@ -9,7 +9,7 @@ testname_local="${testname}-ec2"
 ################################################################################################
 # 获取最新版本的 profile: 例如 pts/mariadb-1.2.0
 TEST=$(phoronix-test-suite info ${testname} | awk '/Run Identifier:/{print $NF; exit}')
-PROFILE_ROOT=/var/lib/phoronix-test-suite/test-profiles/
+PROFILE_ROOT=/var/lib/phoronix-test-suite/test-profiles
 PROFILE_DIR=${PROFILE_ROOT}/${TEST}
 INSTALL_DIR=/data/${TEST}
 
