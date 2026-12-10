@@ -3,29 +3,46 @@
 source /root/.bashrc
 SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")   # 完整脚本名称 testname.sh
 testname=${SCRIPT_FILE%.*}                    # 文件名 testname，不包含扩展名 sh
+testname_local="${testname}-ec2"
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   ## .../pts/tests 目录
+SRC="${SCRIPT_DIR}/local/${testname_new}.sh"
+
+echo "[Info] SCRIPT_DIR: ${SCRIPT_DIR}"
+echo "[Info] SRC       : ${SRC}"
+
 
 ################################################################################################
+# 获取最新版本的 profile: 例如 pts/mariadb-1.2.0
 TEST=$(phoronix-test-suite info ${testname} | awk '/Run Identifier:/{print $NF; exit}')
-
-# 修改安装脚本: 主要修改生成的数据量，调整为约 150G.
-PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/${TEST}
+PROFILE_ROOT=/var/lib/phoronix-test-suite/test-profiles/
+PROFILE_DIR=${PROFILE_ROOT}/${TEST}
 INSTALL_DIR=/data/${TEST}
-cd "$PROFILE_DIR"
-[ -f install.sh.orig ] || cp install.sh install.sh.orig
-c
-diff install.sh.orig install.sh || true
+
+# 修改为使用定制化的 profile: local/mariadb-ec2
+PROFILE_DIR_NEW=${PROFILE_ROOT}/local/${testname_local}
+INSTALL_DIR_NEW=/data/local/${testname_local}
+cp -r ${PROFILE_DIR} ${PROFILE_DIR_NEW}
+cp -f "$SRC" "$PROFILE_DIR_NEW/" && echo "[Info] 已复制 ${SRC} → ${PROFILE_DIR_NEW}/"
 
 # 删除已安装的测试
-phoronix-test-suite remove-installed-test ${testname}
-rm -rf ${INSTALL_DIR}
+phoronix-test-suite remove-installed-test ${testname_local}
+rm -rf ${INSTALL_DIR_NEW}
 
 # 安装
-phoronix-test-suite install ${testname}
+phoronix-test-suite install ${testname_local}
 
 # 执行基准测试：5*6=30 tests
 yes | PRESET_OPTIONS_VALUES=" \
- ${testname}.threads=1,16,32,64,128; \
- ${testname}.Test=oltp_read_write,oltp_read_only,oltp_write_only,oltp_point_select,oltp_update_non_index,oltp_update_index" \
-FORCE_TIMES_TO_RUN=3 \
- phoronix-test-suite benchmark ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
+ ${testname}.threads=16,32; \
+ ${testname}.Test=oltp_read_write,oltp_read_only,oltp_point_select,oltp_update_index" \
+FORCE_TIMES_TO_RUN=1 \
+ phoronix-test-suite benchmark ${testname_local} > ${PTS_RESULT_DIR}/${testname}.txt
+
+
+# yes | PRESET_OPTIONS_VALUES=" \
+#  ${testname}.threads=1,16,32,64,128; \
+#  ${testname}.Test=oltp_read_write,oltp_read_only,oltp_write_only,oltp_point_select,oltp_update_non_index,oltp_update_index" \
+# FORCE_TIMES_TO_RUN=3 \
+#  phoronix-test-suite benchmark ${testname_local} > ${PTS_RESULT_DIR}/${testname}.txt
 
