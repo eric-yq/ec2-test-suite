@@ -32,18 +32,22 @@ EOF
     echo "已创建并启用 systemd 服务 userdata.service"
 
     ### 等待 60 秒再执行 userdata 脚本
-    # sleep 60
+    sleep 60
     systemctl start userdata.service
     exit 0
 fi
 
 SUT_NAME="SUT_XXX"
 
-yum install -y git awscli
+yum install -y git awscli-2
 
-## 获取代码
+##################################################################################################
+# 如果有本地 SSD 盘，则设置磁盘lvm stripe，会自动挂载在 /data 目录。
 cd /root/
 git clone https://github.com/eric-yq/ec2-test-suite.git
+bash ec2-test-suite/tools/setup_nvme_instance_store.sh
+# 创建一个 /data 目录，如果没有本地 SSD 盘，上一步不会创建 /data 目录。
+mkdir -p /data
 
 ##################################################################################################
 # 安装 mysql
@@ -90,20 +94,19 @@ echo "[Info] 测试数据量设置为：${data_size} GB"
 ##################################################################################################
 ## 准备数据
 cd /root/ec2-test-suite/mysql-single/
-data_size=5 
 bash mysql-benchmark_v2_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
 
 ##################################################################################################
 ## 使用不同的vuser执行benchmark
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 3 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 3 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
 
 echo "[Info] Complete to run MySQL HammerDB benchmark."
 
@@ -114,5 +117,4 @@ RESULT_FILE="${SUT_NAME}-${ins}-${INSTANCE_IP_MASTER}.tar.gz"
 tar czf  ${RESULT_FILE} benchmark-result-files/* && \
 aws_s3_bucket_name=$(aws s3 ls | awk '{print $3}' | grep ec2-core-benchmark | head -1) && \
 aws s3 cp ${RESULT_FILE} s3://${aws_s3_bucket_name}/result_mysql-single/ && \
-echo "Upload specjbb15-${JDK_VERSION}-${PN}-${DATATIME}.tar.gz to s3://${aws_s3_bucket_name} ."
-
+echo "[Info] Upload ${RESULT_FILE} to s3://${aws_s3_bucket_name} ."

@@ -14,6 +14,12 @@ let WARES=${DATA_SIZE}*1024/90
 let VUS=${VUSER_NUM}
 echo "Warehouse: ${WARES}, Vusers: ${VUS}"
 
+## 执行 benchmark 测试，准备数据
+SUT_NAME="mysql-single"
+INSTANCE_TYPE=$(ec2-metadata --quiet --instance-type)
+OS_TYPE="al2023"
+INSTANCE_IP_MASTER=${1}
+
 cd /opt/HammerDB-6.1/
 
 ## 创建 运行 benchmark 脚本
