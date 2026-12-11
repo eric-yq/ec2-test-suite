@@ -10,7 +10,7 @@ FLAG1=${3}
 
 let WARES=${DATA_SIZE}*1024/90
 
-cd /root/HammerDB-4.4/
+cd /root/HammerDB-6.1/
 
 ## 创建 buildschema 脚本VUSER_NUM
 cat << EOF > tpcc_buildschema.tcl
