@@ -47,7 +47,6 @@ EOF
 ## 执行 benchmark 测试
 # source /tmp/temp-setting
 
-
 RESULT_PATH="/root/benchmark-result-files"
 mkdir -p ${RESULT_PATH}
 RESULT_FILE="${RESULT_PATH}/${SUT_NAME}_${INSTANCE_TYPE}_${OS_TYPE}_${INSTANCE_IP_MASTER}.txt"
@@ -56,6 +55,7 @@ echo "Test Detail on $(date)====================================================
 echo "Start to perform test: SUT_IP_ADDR=${1}, TPCC_DURATION=${2}, VUSER_NUM=${3}, Warehouse=${WARES}, FLAG1=${5}" >> ${RESULT_FILE}
 
 ## 执行 benchmark
+export LD_LIBRARY_PATH=/opt/mysql84-libs:$LD_LIBRARY_PATH
 ./hammerdbcli auto tpcc_vurun.tcl > ./temp-output.log
 
 ## 获取 metric
