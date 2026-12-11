@@ -119,3 +119,9 @@ tar czf  ${RESULT_FILE} benchmark-result-files/* && \
 aws_s3_bucket_name=$(aws s3 ls | awk '{print $3}' | grep ec2-core-benchmark | head -1) && \
 aws s3 cp ${RESULT_FILE} s3://${aws_s3_bucket_name}/result_mysql-single/ && \
 echo "[Info] Upload ${RESULT_FILE} to s3://${aws_s3_bucket_name} ."
+
+##################################################################################################
+# 停止实例
+INSTANCE_ID=$(ec2-metadata --quiet --instance-id)
+REGION_ID=$(ec2-metadata --quiet --region)
+aws ec2 terminate-instances --instance-ids "${INSTANCE_ID}" --region "${REGION_ID}"
