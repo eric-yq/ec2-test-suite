@@ -79,9 +79,8 @@ fi
 echo "[Info] 测试数据量设置为：${data_size} GB"
 
 ## 准备数据
-cd ec2-test-suite/
+cd /root/ec2-test-suite/
 bash benchmark/mysql-benchmark_v2single_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
-
 ## 使用不同的vuser执行benchmark
 bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
 # bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
