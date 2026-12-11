@@ -71,6 +71,7 @@ yum install -yq https://dev.mysql.com/get/mysql84-community-release-el9-1.noarch
 yum download --repo mysql-8.4-lts-community mysql-community-libs  && \
 rpm2cpio mysql-community-libs-8.4*.$(arch).rpm | cpio -idmv './usr/lib64/mysql/libmysqlclient.so.24*' && \
 mkdir -p /opt/mysql84-libs && cp -a usr/lib64/mysql/libmysqlclient.so.24* /opt/mysql84-libs/ && \
+echo /opt/mysql84-libs > /etc/ld.so.conf.d/mysql84.conf && ldconfig && \
 echo "[Info] HammerDB installation complete"
 
 ##################################################################################################

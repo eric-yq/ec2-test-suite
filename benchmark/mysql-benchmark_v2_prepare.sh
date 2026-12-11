@@ -11,7 +11,8 @@ FLAG1=${3}
 let WARES=${DATA_SIZE}*1024/90
 echo "Warehouse: ${WARES}, Data size: ${DATA_SIZE}"
 
-cd ~/HammerDB-4.4/
+# cd ~/HammerDB-4.4/
+cd /opt/HammerDB-6.1/
 
 ## 创建 buildschema 脚本VUSER_NUM
 cat << EOF > tpcc_buildschema.tcl
@@ -62,6 +63,7 @@ ssh -o StrictHostKeyChecking=no -i ~/.aws/${KEY_NAME}.pem ec2-user@${SUT_IP_ADDR
 ## 准备数据
 echo "Start to prepare data. SUT_IP_ADDR=${SUT_IP_ADDR}, Data size: ${DATA_SIZE}, Warehouse: ${WARES},, FLAG1=${5}" >> ${RESULT_FILE}
 mysql -h ${SUT_IP_ADDR} -p'gv2mysql' -e "drop database tpcc;"
+export LD_LIBRARY_PATH=/opt/mysql84-libs:$LD_LIBRARY_PATH
 ./hammerdbcli auto tpcc_buildschema.tcl
 
 sleep 10

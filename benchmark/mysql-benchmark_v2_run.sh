@@ -14,7 +14,8 @@ let WARES=${DATA_SIZE}*1024/90
 let VUS=${VUSER_NUM}
 echo "Warehouse: ${WARES}, Vusers: ${VUS}"
 
-cd ~/HammerDB-4.4/
+# cd ~/HammerDB-4.4/
+cd /opt/HammerDB-6.1/
 
 ## 创建 运行 benchmark 脚本
 RAMPUP_DURATION=3
@@ -67,6 +68,7 @@ echo "Test Detail on $(date)====================================================
 echo "Start to perform test: SUT_IP_ADDR=${1}, TPCC_DURATION=${2}, VUSER_NUM=${3}, Warehouse=${WARES}, FLAG1=${5}" >> ${RESULT_FILE}
 
 ## 执行 benchmark
+export LD_LIBRARY_PATH=/opt/mysql84-libs:$LD_LIBRARY_PATH
 ./hammerdbcli auto tpcc_vurun.tcl > ./temp-output.log
 
 ## 获取 metric
