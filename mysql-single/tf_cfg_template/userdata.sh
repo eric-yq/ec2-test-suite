@@ -63,6 +63,7 @@ echo "[Info] Installing HammerDB for MySQL benchmark..."
 yum install -yq https://github.com/TPC-Council/HammerDB/releases/download/v6.1/hammerdb-6.1-1.el9.$(arch).rpm
 # 准备运行时依赖包
 cd /tmp
+yum install -yq https://dev.mysql.com/get/mysql84-community-release-el9-1.noarch.rpm
 yum download --repo mysql-8.4-lts-community mysql-community-libs     # 仓库 ID 以 dnf repolist 为准
 rpm2cpio mysql-community-libs-8.4*.$(arch).rpm | cpio -idmv './usr/lib64/mysql/libmysqlclient.so.24*'
 mkdir -p /opt/mysql84-libs && cp -a usr/lib64/mysql/libmysqlclient.so.24* /opt/mysql84-libs/
