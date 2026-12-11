@@ -45,6 +45,7 @@ yum install -y git awscli
 cd /root/
 git clone https://github.com/eric-yq/ec2-test-suite.git
 
+##################################################################################################
 # 安装 mysql
 cd ec2-test-suite/${SUT_NAME}
 bash install-sut.sh ${SUT_NAME}
@@ -52,14 +53,17 @@ bash install-sut.sh ${SUT_NAME}
 ## Disable 服务，这样 reboot 后不会再次执行
 # systemctl disable userdata.service
 
-# 安装 hammerdb
-echo "[Info] Installing HammerDB 4.4 for MySQL benchmark..."
-cd /root/ && \
-wget https://github.com/TPC-Council/HammerDB/releases/download/v4.4/HammerDB-4.4-Linux.tar.gz > /dev/null && \
-tar zxf HammerDB-4.4-Linux.tar.gz && \
-rm -rf HammerDB-4.4-Linux.tar.gz && \
+##################################################################################################
+# 安装 hammerdb：老的 4.4 版本没有 arm 安装包，升级升到 6.1 版本(Oct 23, 2026)
+echo "[Info] Installing HammerDB for MySQL benchmark..."
+# cd /root/ && \
+# wget https://github.com/TPC-Council/HammerDB/releases/download/v4.4/HammerDB-4.4-Linux.tar.gz > /dev/null && \
+# tar zxf HammerDB-4.4-Linux.tar.gz && \
+# rm -rf HammerDB-4.4-Linux.tar.gz && \
+
 echo "[Info] HammerDB installation complete!"
 
+##################################################################################################
 # 执行环境信息：数据量按照是否带有本地盘设置。
 # INSTANCE_IP_MASTER=$(ec2-metadata --quiet --local-ipv4)
 INSTANCE_IP_MASTER=127.0.0.1
@@ -82,13 +86,14 @@ echo "[Info] 测试数据量设置为：${data_size} GB"
 cd /root/ec2-test-suite/mysql-single/
 bash mysql-benchmark_v2_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
 ## 使用不同的vuser执行benchmark
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
 
+echo "[Info] Complete to run MySQL HammerDB benchmark."
