@@ -79,16 +79,16 @@ fi
 echo "[Info] 测试数据量设置为：${data_size} GB"
 
 ## 准备数据
-cd /root/ec2-test-suite/
-bash benchmark/mysql-benchmark_v2single_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
+cd /root/ec2-test-suite/mysql-single/
+bash mysql-benchmark_v2_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
 ## 使用不同的vuser执行benchmark
-bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
-# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
+bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
 
