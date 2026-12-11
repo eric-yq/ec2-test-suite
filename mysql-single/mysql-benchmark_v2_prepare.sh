@@ -48,7 +48,7 @@ cat /etc/my.cnf >> ${RESULT_FILE}
 echo "Start to prepare data. SUT_IP_ADDR=${SUT_IP_ADDR}, Data size: ${DATA_SIZE}, Warehouse: ${WARES},, FLAG1=${3}" >> ${RESULT_FILE}
 mysql -h ${SUT_IP_ADDR} -p'gv2mysql' -e "drop database tpcc;"
 export LD_LIBRARY_PATH=/opt/mysql84-libs:$LD_LIBRARY_PATH
-./hammerdbcli auto tpcc_buildschema.tcl
+./hammerdbcli auto tpcc_buildschema.tcl > /dev/null
 
 sleep 10
 
