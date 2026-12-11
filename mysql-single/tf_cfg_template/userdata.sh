@@ -60,15 +60,12 @@ tar zxf HammerDB-4.4-Linux.tar.gz && \
 rm -rf HammerDB-4.4-Linux.tar.gz && \
 echo "[Info] HammerDB installation complete!"
 
-# 执行 benchmark 脚本
-cd ec2-test-suite/
-
 # 执行环境信息：数据量按照是否带有本地盘设置。
-INSTANCE_IP_MASTER=$(ec2-metadata --quiet --local-ipv4)
+# INSTANCE_IP_MASTER=$(ec2-metadata --quiet --local-ipv4)
+INSTANCE_IP_MASTER=127.0.0.1
 ins=$(ec2-metadata --quiet --instance-type)
 ## 获取实例标称内存容量
-T=$(ec2-metadata --quiet --instance-type)
-MEM_GB=$(( $(aws ec2 describe-instance-types --instance-types $T \
+MEM_GB=$(( $(aws ec2 describe-instance-types --instance-types $ins \
   --query 'InstanceTypes[0].MemoryInfo.SizeInMiB' --output text) / 1024 ))
 echo "[Info] 实例内存容量为：${MEM_GB}"
 ## 根据是否包含本地盘来设置数据量
@@ -82,15 +79,17 @@ fi
 echo "[Info] 测试数据量设置为：${data_size} GB"
 
 ## 准备数据
-bash benchmark/mysql-benchmark_v2_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
+cd ec2-test-suite/
+bash benchmark/mysql-benchmark_v2single_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
 
 ## 使用不同的vuser执行benchmark
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
-bash benchmark/mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
+bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
+# bash benchmark/mysql-benchmark_v2single_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
 
