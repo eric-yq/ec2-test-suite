@@ -89,21 +89,29 @@ echo "[Info] 测试数据量设置为：${data_size} GB"
 ##################################################################################################
 ## 准备数据
 cd /root/ec2-test-suite/mysql-single/
+data_size=5 
 bash mysql-benchmark_v2_prepare.sh ${INSTANCE_IP_MASTER} ${data_size} ${ins} 
 
 ##################################################################################################
 ## 使用不同的vuser执行benchmark
-# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 1 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
-bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
+bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 6 3 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  1 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  2 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  4 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  6 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 60  8 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 10 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 12 ${data_size} ${ins} 
+# bash mysql-benchmark_v2_run.sh ${INSTANCE_IP_MASTER} 30 16 ${data_size} ${ins} 
 
 echo "[Info] Complete to run MySQL HammerDB benchmark."
 
 ##################################################################################################
-## 使用不同的vuser执行benchmark
+## 保存结果并上传到 S3 bucket
+cd /root/
+RESULT_FILE="${SUT_NAME}-${ins}-${INSTANCE_IP_MASTER}.tar.gz"
+tar czf  ${RESULT_FILE} benchmark-result-files/* && \
+aws_s3_bucket_name=$(aws s3 ls | awk '{print $3}' | grep ec2-core-benchmark | head -1) && \
+aws s3 cp ${RESULT_FILE} s3://${aws_s3_bucket_name}/result_mysql-single/ && \
+echo "Upload specjbb15-${JDK_VERSION}-${PN}-${DATATIME}.tar.gz to s3://${aws_s3_bucket_name} ."
+
