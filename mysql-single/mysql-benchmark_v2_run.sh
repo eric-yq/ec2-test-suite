@@ -14,7 +14,7 @@ let WARES=${DATA_SIZE}*1024/90
 let VUS=${VUSER_NUM}
 echo "Warehouse: ${WARES}, Vusers: ${VUS}"
 
-cd /root/HammerDB-6.1/
+cd /opt/HammerDB-6.1/
 
 ## 创建 运行 benchmark 脚本
 RAMPUP_DURATION=3
