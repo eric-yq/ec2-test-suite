@@ -4,7 +4,7 @@ SUT_NAME=${1}
 echo "$0: Install SUT_NAME: ${SUT_NAME}"
 
 ## setup and mount nvme disk
-bash ../tools/setup_nvme_instance_store.sh
+bash ../tools/setup_nvme_instance_store.sh	
 mount -a && df -h
 
 ## functions
