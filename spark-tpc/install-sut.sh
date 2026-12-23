@@ -107,6 +107,7 @@ check_space() {
 }
 
 # ----------------------------- 3. Spark 与工具 -------------------------------
+# Spark 安装包：优先用 awscli 从 S3 software/ 目录下载；S3 没有时才从 Apache 下载，并自动传一份到 S3
 SPARK_S3_CACHE=s3://ec2-core-benchmark-ericyq/software/spark-${SPARK_VER}-bin-hadoop3.tgz
 install_spark() {
   [ -x "$SPARK_HOME/bin/spark-submit" ] && return
@@ -192,7 +193,7 @@ gen_tpch() {
 # ----------------------------- 5. PySpark 程序 ------------------------------
 write_runner() {
   cat > "$TOOLS/spark_tpc.py" <<'PYEOF'
-import sys, os, re, glob, time, json, math, statistics
+import sys, os, re, glob, time, json, math, statistics, gc
 from pyspark.sql import SparkSession
 
 mode, bench, sf = sys.argv[1], sys.argv[2], int(sys.argv[3])
@@ -200,6 +201,17 @@ cfg = json.loads(sys.argv[4])
 spark = SparkSession.builder.appName(f"{bench}-sf{sf}-{mode}").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 pq_root = cfg["parquet"]
+
+def free_shuffle():
+    # 主动释放上一轮查询的 shuffle 文件（不计入查询耗时）。
+    # Spark 只有在 driver GC 回收掉对应对象后才删 shuffle 文件；driver 堆很大时 GC 很少发生，
+    # 多条查询的 shuffle 会在 spark.local.dir 里一直累积，可能把磁盘写满（2026-12-23 TPC-H SF500：
+    # r7i/r8a/r8i.8xlarge 因 No space left on device 失败）。
+    # 先回收 Python 端的 DataFrame 引用，再触发 JVM GC；配合 spark.cleaner.referenceTracking.blocking=true，
+    # ContextCleaner 会逐个同步删除，稍等片刻让清理线程处理完。
+    gc.collect()
+    spark.sparkContext._jvm.System.gc()
+    time.sleep(3)
 
 def split_top(s):
     parts, depth, cur = [], 0, ""
@@ -278,8 +290,10 @@ elif mode == "run":
                 rows = len(spark.sql(sql).collect())
             except Exception as e:
                 status = "FAIL:" + str(e).splitlines()[0][:150].replace(",", ";")
+                free_shuffle()
                 break
             times.append(time.time() - t0)
+            free_shuffle()
         med = statistics.median(times) if status == "ok" else float("nan")
         if status == "ok": medians.append(med)
         else: failed.append(q)
@@ -330,6 +344,8 @@ spark_submit() {
     --conf spark.sql.parquet.compression.codec=snappy \
     --conf spark.serializer=org.apache.spark.serializer.KryoSerializer \
     --conf spark.ui.enabled=false \
+    --conf spark.cleaner.referenceTracking.blocking=true \
+    --conf spark.cleaner.referenceTracking.blocking.shuffle=true \
     --conf "spark.driver.extraJavaOptions=-XX:+UseG1GC -XX:+ParallelRefProcEnabled" \
     "$TOOLS/spark_tpc.py" "$@"
 }
