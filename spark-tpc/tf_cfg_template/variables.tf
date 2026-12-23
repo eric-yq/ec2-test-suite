@@ -36,9 +36,9 @@ variable "root_block_volume_type" {
 	default = "gp3"
 }
 
-## EBS 配置：1200G 容量满足 SF=500 的磁盘需求，吞吐设置为 r9g.8xlarge 的 最大吞吐
+## EBS 配置：1500G 容量满足 SF=500 的磁盘需求，吞吐设置为 r9g.8xlarge 的 最大吞吐
 variable "root_block_volume_size" {
-	default = "1200"
+	default = "1500"
 }
 variable "root_block_iops" {
 	default = "20000"
