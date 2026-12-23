@@ -65,7 +65,7 @@ echo "[Info] 实例 $ITYPE，测试数据量 SF=$SF"
 # 执行 TPC-H
 bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpch  -s $SF -i 3
 # 执行 TPC-DS
-bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpcds -s $SF -i 3
+# bash ec2-test-suite/${SUT_NAME}/install-sut.sh -b tpcds -s $SF -i 3
 
 ## Disable 服务，这样 reboot 后不会再次执行
 # systemctl disable userdata.service
