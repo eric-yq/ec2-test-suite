@@ -107,12 +107,37 @@ check_space() {
 }
 
 # ----------------------------- 3. Spark 与工具 -------------------------------
+SPARK_S3_CACHE=s3://ec2-core-benchmark-ericyq/software/spark-${SPARK_VER}-bin-hadoop3.tgz
 install_spark() {
-  if [ ! -x "$SPARK_HOME/bin/spark-submit" ]; then
-    log "下载并安装 Spark ${SPARK_VER}"
-    wget -q -O /tmp/spark.tgz "$SPARK_URL"
-    tar xzf /tmp/spark.tgz -C /opt && mv /opt/spark-${SPARK_VER}-bin-hadoop3 "$SPARK_HOME" && rm -f /tmp/spark.tgz
+  [ -x "$SPARK_HOME/bin/spark-submit" ] && return
+  local tgz=/tmp/spark-${SPARK_VER}.tgz from=""
+  log "下载并安装 Spark ${SPARK_VER}"
+  # 1) S3 缓存
+  command -v aws > /dev/null || { dnf install -y -q awscli-2 > /dev/null 2>&1 || true; }
+  if command -v aws > /dev/null && aws s3 cp --only-show-errors "$SPARK_S3_CACHE" "$tgz"; then
+    from=s3
+    log "已从 $SPARK_S3_CACHE 下载 Spark 安装包"
+  else
+    # 2) Apache CDN → 3) archive.apache.org（最慢，兜底）；每个源 3 分钟超时，失败换下一个
+    for url in "https://dlcdn.apache.org/spark/spark-${SPARK_VER}/spark-${SPARK_VER}-bin-hadoop3.tgz" \
+               "https://downloads.apache.org/spark/spark-${SPARK_VER}/spark-${SPARK_VER}-bin-hadoop3.tgz" \
+               "$SPARK_URL"; do
+      log "尝试下载：$url"
+      if curl -fL --connect-timeout 10 --max-time 1800 --speed-limit 1048576 --speed-time 180 -s -o "$tgz" "$url"; then
+        from=$url; break
+      fi
+      log "WARN: 下载失败或速度低于 1MB/s 超过 3 分钟，换下一个源"
+    done
   fi
+  [ -n "$from" ] || die "Spark 下载失败"
+  tar tzf "$tgz" > /dev/null 2>&1 || die "Spark 安装包损坏：$tgz"
+  tar xzf "$tgz" -C /opt && mv /opt/spark-${SPARK_VER}-bin-hadoop3 "$SPARK_HOME"
+  # 不是从 S3 拿的，就传一份到 S3，后面的实例直接用缓存
+  if [ "$from" != s3 ] && command -v aws > /dev/null; then
+    aws s3 cp --only-show-errors "$tgz" "$SPARK_S3_CACHE" && log "已缓存 Spark 安装包到 $SPARK_S3_CACHE" || true
+  fi
+  rm -f "$tgz"
+  log "Spark 安装完成（来源：$from）"
 }
 
 install_tools() {
@@ -310,6 +335,7 @@ spark_submit() {
 }
 
 # ----------------------------- dool 监控 ------------------------------------
+# 标准采集命令：--bytes → 磁盘/网络单位为 bytes/s（2026-12-10 之前的结果为 bits/s，对比时需 ÷8）
 DOOL_PID=""
 dool_start() {   # $1 = 输出文件
   dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 > "$1" 2>&1 &
