@@ -11,7 +11,8 @@
 #   ./spark-tpc-bench.sh -b tpcds -s 1000 -i 1       # 只跑 TPC-DS，SF=1000，每条 1 次
 #   ./spark-tpc-bench.sh -b tpch  -s 100 -G          # 复用已生成的 Parquet，只跑查询
 #   ./spark-tpc-bench.sh -b tpcds -s 100 -q q3,q14a,q64
-# 建议放在 tmux 里运行：tmux new -s tpc './spark-tpc-bench.sh -b all -s 100; bash'
+#   ./spark-tpc-bench.sh -b tpcds -s 500 -T 1          # dool 每 1 秒采样（默认 5 秒）
+# 建议放在 screen 里运行：screen -R ttt -L，然后执行 ./spark-tpc-bench.sh -b tpcds -s 500
 # =============================================================================
 set -euo pipefail
 
@@ -26,21 +27,23 @@ usage() { cat <<EOF
   -G  跳过数据生成和加载，复用已有的 Parquet
   -C  每次查询前执行 drop_caches（冷缓存测试）
   -F  磁盘空间不足时仍然继续（不推荐）
+  -T  dool 采样间隔，秒（默认 5）
   -h  帮助
 EOF
 exit 1; }
 
-BENCH=all; SF=100; ITER=3; QUERIES=""; DATA_ROOT=""; KEEP_RAW=0; SKIP_GEN=0; DROP_CACHE=0; FORCE=0
-while getopts "b:s:i:q:d:kGCFh" o; do
+BENCH=all; SF=100; ITER=3; QUERIES=""; DATA_ROOT=""; KEEP_RAW=0; SKIP_GEN=0; DROP_CACHE=0; FORCE=0; DOOL_INTERVAL=5
+while getopts "b:s:i:q:d:kGCFT:h" o; do
   case $o in
     b) BENCH=$OPTARG ;; s) SF=$OPTARG ;; i) ITER=$OPTARG ;; q) QUERIES=$OPTARG ;;
-    d) DATA_ROOT=$OPTARG ;; k) KEEP_RAW=1 ;; G) SKIP_GEN=1 ;; C) DROP_CACHE=1 ;; F) FORCE=1 ;;
+    d) DATA_ROOT=$OPTARG ;; k) KEEP_RAW=1 ;; G) SKIP_GEN=1 ;; C) DROP_CACHE=1 ;; F) FORCE=1 ;; T) DOOL_INTERVAL=$OPTARG ;;
     *) usage ;;
   esac
 done
 [ "$(id -u)" -eq 0 ] || { echo "请用 root 运行" >&2; exit 1; }
 case $BENCH in tpcds) BENCHES="tpcds" ;; tpch) BENCHES="tpch" ;; all) BENCHES="tpcds tpch" ;; *) usage ;; esac
 [[ "$SF" =~ ^[0-9]+$ ]] || { echo "SF 必须是正整数" >&2; exit 1; }
+[[ "$DOOL_INTERVAL" =~ ^[0-9]+$ ]] && [ "$DOOL_INTERVAL" -ge 1 ] || { echo "-T 必须是正整数（秒）" >&2; exit 1; }
 
 # ----------------------------- 固定参数 -------------------------------------
 SPARK_VER=3.5.3
@@ -274,6 +277,8 @@ elif mode == "run":
     sel = [q.strip() for q in cfg["queries"].split(",") if q.strip()]
     qlist = [q for q in allq if (not sel or q in sel)]
     out_csv = open(cfg["csv"], "w")
+    # 每次运行的精确起止时间（epoch 秒，含小数），用于和 dool 采样对齐、给查询分类（计算密集 / IO 密集）
+    runs_csv = open(cfg["runs_csv"], "w"); runs_csv.write("query,run,start_epoch,end_epoch,seconds,status\n")
     out_csv.write("query,status,rows,start_time,end_time," + ",".join(f"run{i+1}_s" for i in range(iters)) + ",median_s\n")
     now = lambda: time.strftime("%Y-%m-%d %H:%M:%S")
     medians, failed = [], []
@@ -290,9 +295,11 @@ elif mode == "run":
                 rows = len(spark.sql(sql).collect())
             except Exception as e:
                 status = "FAIL:" + str(e).splitlines()[0][:150].replace(",", ";")
+                runs_csv.write(f"{q},{i+1},{t0:.3f},{time.time():.3f},,FAIL\n"); runs_csv.flush()
                 free_shuffle()
                 break
-            times.append(time.time() - t0)
+            t1 = time.time(); times.append(t1 - t0)
+            runs_csv.write(f"{q},{i+1},{t0:.3f},{t1:.3f},{t1 - t0:.3f},ok\n"); runs_csv.flush()
             free_shuffle()
         med = statistics.median(times) if status == "ok" else float("nan")
         if status == "ok": medians.append(med)
@@ -301,7 +308,7 @@ elif mode == "run":
         cells = [f"{x:.3f}" for x in times] + [""] * (iters - len(times))
         out_csv.write(f"{q},{status},{rows},{q_start},{q_end}," + ",".join(cells) + f",{med:.3f}\n"); out_csv.flush()
         print(f"[{bench}] {q:<6s} END   {q_end} {status[:4]:<4s} median={med:9.2f}s rows={rows}", flush=True)
-    out_csv.close()
+    out_csv.close(); runs_csv.close()
     summ = {
         "bench": bench, "sf": sf, "queries_total": len(qlist), "queries_ok": len(medians),
         "failed": failed, "iterations": iters,
@@ -354,9 +361,9 @@ spark_submit() {
 # 标准采集命令：--bytes → 磁盘/网络单位为 bytes/s（2026-12-10 之前的结果为 bits/s，对比时需 ÷8）
 DOOL_PID=""
 dool_start() {   # $1 = 输出文件
-  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 5 > "$1" 2>&1 &
+  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace "$DOOL_INTERVAL" > "$1" 2>&1 &
   DOOL_PID=$!
-  log "dool 监控开始 → $1"
+  log "dool 监控开始（每 ${DOOL_INTERVAL}s 采样）→ $1"
 }
 dool_stop() {
   [ -n "$DOOL_PID" ] && kill "$DOOL_PID" 2>/dev/null && wait "$DOOL_PID" 2>/dev/null || true
@@ -429,7 +436,7 @@ main() {
     echo "$b run_start $(date '+%F %T')" | tee -a "$res/timing.txt"
     dool_start "$res/${b}_run-dool.txt"
     t0=$(date +%s)
-    spark_submit run "$b" "$SF" "{\"parquet\":\"$pq\",\"qdir\":\"$qdir\",\"iter\":\"$ITER\",\"drop\":\"$DROP_CACHE\",\"queries\":\"$QUERIES\",\"csv\":\"$res/${b}_queries.csv\",\"summary\":\"$res/${b}_summary.json\"}" \
+    spark_submit run "$b" "$SF" "{\"parquet\":\"$pq\",\"qdir\":\"$qdir\",\"iter\":\"$ITER\",\"drop\":\"$DROP_CACHE\",\"queries\":\"$QUERIES\",\"csv\":\"$res/${b}_queries.csv\",\"runs_csv\":\"$res/${b}_runs.csv\",\"summary\":\"$res/${b}_summary.json\"}" \
       2>&1 | tee -a "$LOG" | grep -E "^\[$b\]|^\{" || true
     dool_stop
     echo "$b run_end $(date '+%F %T') run_seconds $(( $(date +%s) - t0 ))" | tee -a "$res/timing.txt"
