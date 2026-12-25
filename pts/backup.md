@@ -4,8 +4,10 @@
 - phoronix-test-suite benchmark glibc-bench ✅ 不加入
 - phoronix-test-suite benchmark spacy ✅ 加入标准测试
 
+- 新增加 LiteRT：选择其中4 项测试。
+
 ################################################################################################
-# 备份测试项备注：
+# 测试项备注：
 - pgbench：i9g.4xlarge 上，在 clients=50 时，CPU 利用率就打满了，因此考虑只测试到 100 即可。
 - mariadb 数据量太小，体现不到磁盘读写，重构为 local/mariadb-ec2
 

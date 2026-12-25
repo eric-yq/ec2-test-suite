@@ -7,7 +7,7 @@ renaissance dacapobench java-scimark2 scimark2 cython-bench sonicjson simdjson
 redis memtier-benchmark valkey dragonflydb keydb pogocache sqlite
 cassandra scylladb rocksdb speedb leveldb influxdb cockroach couchdb duckdb clickhouse 
 c-ray lczero stockfish arrayfire mt-dgemm libxsmm 
-mlpack mnn whisper-cpp whisperfile opencv spacy
+mlpack mnn litert whisper-cpp whisperfile opencv spacy
 build-linux-kernel build-python build-wasmer build-eigen
 hpcg quantlib pyperformance faiss qdrant pgvector mariadb pgbench
 spark-tpch spark-tpcds spark
