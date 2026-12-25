@@ -354,7 +354,7 @@ spark_submit() {
 # 标准采集命令：--bytes → 磁盘/网络单位为 bytes/s（2026-12-10 之前的结果为 bits/s，对比时需 ÷8）
 DOOL_PID=""
 dool_start() {   # $1 = 输出文件
-  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 60 > "$1" 2>&1 &
+  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace all 5 > "$1" 2>&1 &
   DOOL_PID=$!
   log "dool 监控开始 → $1"
 }
