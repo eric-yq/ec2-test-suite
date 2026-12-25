@@ -41,9 +41,7 @@ aws --version
 install_al2023_dependencies > /dev/null
 
 # 如果有本地 SSD 盘，则设置磁盘lvm stripe，会自动挂载在 /data 目录。
-cd /root/
-git clone https://github.com/eric-yq/ec2-test-suite.git
-bash ec2-test-suite/tools/setup_nvme_instance_store.sh
+bash /root/ec2-test-suite/tools/setup_nvme_instance_store.sh
 # 创建一个 /data 目录，如果没有本地 SSD 盘，上一步不会创建 /data 目录。
 mkdir -p /data
 
@@ -92,7 +90,7 @@ uname -a > ${CFG_DIR}/cfg_uname-a.txt
 
 # 安装新测试项目需要的软件包
 # python3 -m pip install sklearn scons > /dev/null
-pip3 install sklearn scons > /dev/null
+# pip3 install sklearn scons > /dev/null
 DOWNLOAD_FILE="ffmpeg-master-latest-linux$([ "$(uname -m)" = "aarch64" ] && echo "arm" || echo "")64-gpl"
 DOWNLOAD_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
 wget -nv ${DOWNLOAD_URL}/${DOWNLOAD_FILE}.tar.xz && tar xf ${DOWNLOAD_FILE}.tar.xz > /dev/null
