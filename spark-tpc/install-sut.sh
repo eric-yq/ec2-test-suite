@@ -358,10 +358,11 @@ spark_submit() {
 }
 
 # ----------------------------- dool 监控 ------------------------------------
+# --freespace 后必须跟挂载点（/），否则 dool 会把间隔数字当成挂载点，采样退回默认 1 秒、且没有磁盘空间列
 # 标准采集命令：--bytes → 磁盘/网络单位为 bytes/s（2026-12-10 之前的结果为 bits/s，对比时需 ÷8）
 DOOL_PID=""
 dool_start() {   # $1 = 输出文件
-  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace "$DOOL_INTERVAL" > "$1" 2>&1 &
+  dool --nocolor --bytes --time --cpu --sys --mem --vm --net --net-packets --disk --io --disk-wait --top-cpu --top-io --freespace / "$DOOL_INTERVAL" > "$1" 2>&1 &
   DOOL_PID=$!
   log "dool 监控开始（每 ${DOOL_INTERVAL}s 采样）→ $1"
 }
