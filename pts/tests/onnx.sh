@@ -22,7 +22,7 @@ rm -rf /data/pts/${testname}*
 
 # 修改安装和测试脚本
 cd "$PROFILE_DIR"
-sed -i.bak "s/blob/raw/g" download.xml
+sed -i.bak "s/blob/raw/g" downloads.xml
 sed -i.bak "s/tar -xf fcn-resnet101-11.tar.gz/#tar -xf fcn-resnet101-11.tar.gz/g" install.sh
 sed -i '8s#^\./build\.sh #./build.sh --allow_running_as_root #' install.sh
 
