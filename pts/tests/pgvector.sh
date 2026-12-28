@@ -4,16 +4,17 @@ source /root/.bashrc
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   ## .../pts/tests 目录
 SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")             # 完整脚本名称 testname.sh
 testname=${SCRIPT_FILE%.*}                       # 文件名 testname，不包含扩展名 sh
+ver=$(phoronix-test-suite info ${testname} | awk '/Profile Version:/{print $NF; exit}')
+# 设置路径
+PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/pts/${testname}-${ver}
+INSTALL_DIR=/data/pts/${testname}-${ver}
 
 ################################################################################################
 # 进入 python 3.11虚拟环境
 source "$VENV/bin/activate"
 pip install "psycopg[binary]" > /dev/null
-phoronix-test-suite info pts/pgvector-1.0.0 
 
 # 修改安装脚本
-PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/pts/pgvector-1.0.0
-INSTALL_DIR=/data/pts/pgvector-1.0.0
 cd "$PROFILE_DIR"
 [ -f install.sh.orig ] || cp install.sh install.sh.orig
 sed -i -E '/pip/ s/ --user( |$)/\1/g' install.sh
@@ -24,7 +25,7 @@ phoronix-test-suite remove-installed-test ${testname}
 rm -rf /data/pts/${testname}*
 
 # 安装
-phoronix-test-suite install pts/pgvector-1.0.0
+phoronix-test-suite install ${testname} 》>> ${PTS_RESULT_DIR}/${testname}.txt
 mkdir -p $INSTALL_DIR/.local/bin/
 cp $VENV/bin/vectordbbench $INSTALL_DIR/.local/bin/
 # 修改运行脚本：createdb/createuser 已存在时跳过

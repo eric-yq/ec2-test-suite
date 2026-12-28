@@ -4,14 +4,16 @@ source /root/.bashrc
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   ## .../pts/tests 目录
 SCRIPT_FILE=$(basename "${BASH_SOURCE[0]}")             # 完整脚本名称 testname.sh
 testname=${SCRIPT_FILE%.*}                       # 文件名 testname，不包含扩展名 sh
+ver=$(phoronix-test-suite info ${testname} | awk '/Profile Version:/{print $NF; exit}')
+# 设置路径
+PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/pts/${testname}-${ver}
+INSTALL_DIR=/data/pts/${testname}-${ver}
 
 ################################################################################################
 # 进入 python 3.11虚拟环境
 source "$VENV/bin/activate"
-phoronix-test-suite info pts/qdrant-1.0.0
 
 # 修改安装脚本
-PROFILE_DIR=/var/lib/phoronix-test-suite/test-profiles/pts/qdrant-1.0.0
 cd "$PROFILE_DIR"
 # 1. 下载 musl 的静态编译版本（downloads.xml 文件中 aarch64 文件没问题，x86_64 有问题）
 [ -f downloads.xml.orig ] || cp downloads.xml downloads.xml.orig 
@@ -33,7 +35,7 @@ phoronix-test-suite remove-installed-test ${testname}
 rm -rf /data/pts/${testname}*
 
 # 安装
-phoronix-test-suite install pts/qdrant-1.0.0 > ${PTS_RESULT_DIR}/${testname}.txt
+phoronix-test-suite install ${testname} > ${PTS_RESULT_DIR}/${testname}.txt
 
 # 修改测试脚本
 INSTALL_DIR=/data/pts/qdrant-1.0.0
